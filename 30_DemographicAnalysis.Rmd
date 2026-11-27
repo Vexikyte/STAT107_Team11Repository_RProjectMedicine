@@ -1,0 +1,84 @@
+---
+title: "Demographic EDA and Spinal Mobility Analysis"
+output:
+  pdf_document: default
+  html_document: default
+date: "2026-11-26"
+---
+
+## Purpose
+
+After looking at the basic demographics (age, BMI, sex, and race/ethnicity) of the NHANES 2009–2010 participants in our last step, we're now checking how those traits relate to spinal mobility.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+source("00_requirements.R")
+source("04_funct_DemographicAnalysis.R")
+load("12_DataSaving.RData")
+```
+
+## 1. Check the variables
+
+We use lumbar flexion and chest expansion as the two main numerical outcomes. We also check missing values before comparing participants.
+
+```{r data-check}
+dim(clean_data)
+variables <- c("age_years", "bmi", "sex", "race_ethnicity", "back_pain",
+               "lumbar_flexion_cm", "chest_expansion_cm")
+stopifnot(all(variables %in% names(clean_data)))
+colSums(is.na(clean_data[, variables]))
+table(clean_data$back_pain, useNA = "ifany")
+```
+
+A "No" answer to `back_pain` means the participant did not meet this particular prolonged symptom screening criterion. It doesn't necessarily mean that they have never experienced pain.
+
+## 2. Age and physical measurements
+
+These scatterplots help us spot any general trends or patterns, but keep in mind that seeing a trendline doesn't prove cause and effect.
+
+```{r age-plots, fig.width=7, fig.height=5}
+plot_demographic_scatter(clean_data, "age_years", "lumbar_flexion_cm",
+                         "Age (years)", "Lumbar flexion (cm)")
+plot_demographic_scatter(clean_data, "age_years", "chest_expansion_cm",
+                         "Age (years)", "Chest expansion (cm)")
+```
+
+## 3. BMI and physical measurements
+
+We check BMI in the same way. The BMI distribution has some high values, so those points are worth noticing when we're looking at our trendline.
+
+```{r bmi-plots, fig.width=7, fig.height=5}
+plot_demographic_scatter(clean_data, "bmi", "lumbar_flexion_cm",
+                         "BMI", "Lumbar flexion (cm)")
+plot_demographic_scatter(clean_data, "bmi", "chest_expansion_cm",
+                         "BMI", "Chest expansion (cm)")
+```
+
+## 4. Sex and race/ethnicity groups
+
+We also calculated group summaries to compare the distributions of our measurements. These are unadjusted differences, so we can't assume that belonging to a certain group actually causes changes in mobility.
+
+```{r group-summaries}
+demographic_group_summary(clean_data, "sex", "lumbar_flexion_cm")
+demographic_group_summary(clean_data, "race_ethnicity", "chest_expansion_cm")
+```
+
+```{r group-plots, fig.width=9, fig.height=5}
+plot_demographic_box(clean_data, "sex", "lumbar_flexion_cm",
+                     "Sex", "Lumbar flexion (cm)")
+plot_demographic_box(clean_data, "race_ethnicity", "chest_expansion_cm",
+                     "Race/Ethnicity", "Chest expansion (cm)",
+                     horizontal = TRUE)
+```
+
+## 5. Demographics and symptom screening
+
+If the symptom groups have different average ages or BMIs, it makes comparing their spinal measurements directly much trickier.
+
+```{r symptoms-and-demographics}
+aggregate(age_years ~ back_pain, data = clean_data, mean)
+aggregate(bmi ~ back_pain, data = clean_data, mean)
+round(prop.table(table(clean_data$back_pain, clean_data$sex), 1) * 100, 1)
+```
+
+This file currently focuses on descriptive EDA. Our next step is to look into age, BMI, sex, and race/ethnicity together in regression models to look at their combined effects.
