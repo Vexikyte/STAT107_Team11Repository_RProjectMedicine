@@ -45,6 +45,7 @@ plot_demographic_box <- function(data, category, measurement,
       las = 1,
       main = paste(measurement_label, "by", category_label),
       xlab = measurement_label,
+      ylab = "",
       col = "lightblue"
     )
     
@@ -84,4 +85,89 @@ demographic_group_summary <- function(data, category, measurement) {
   })
   
   return(do.call(rbind, results))
+}
+
+
+# -----------------------------------------
+# Regression models
+# -----------------------------------------
+
+# Prepares the dataset for the regression models.
+# Input a dataset, measurement, and any additional variables.
+# Removes rows with missing values in the selected variables.
+# Outputs a dataset containing the participants used in the models.
+
+prepare_model_data <- function(data, measurement, extra = character(0)) {
+  
+  columns <- unique(c(
+    measurement,
+    "back_pain",
+    "age_years",
+    "bmi",
+    "sex",
+    "race_ethnicity",
+    extra
+  ))
+  
+  model_data <- data[, columns]
+  model_data <- na.omit(model_data)
+  model_data <- droplevels(model_data)
+  
+  model_data$back_pain <- factor(
+    model_data$back_pain,
+    levels = c("No", "Yes")
+  )
+  
+  return(model_data)
+}
+
+
+# Compares three regression models using the same participants.
+# Input a dataset and the measurement to examine.
+# Compares symptoms, demographics, and both combined.
+# Outputs a comparison table, ANOVA test, and the regression models.
+
+compare_demographic_models <- function(data, measurement) {
+  
+  model_data <- prepare_model_data(data, measurement)
+  
+  pain_model <- lm(
+    reformulate("back_pain", measurement),
+    data = model_data
+  )
+  
+  demo_model <- lm(
+    reformulate(c("age_years", "bmi", "sex", "race_ethnicity"),
+                measurement),
+    data = model_data
+  )
+  
+  both_model <- lm(
+    reformulate(c("back_pain", "age_years", "bmi", "sex", "race_ethnicity"),
+                measurement),
+    data = model_data
+  )
+  
+  comparison <- data.frame(
+    Model = c("Symptoms only", "Demographics only", "Both"),
+    N = nrow(model_data),
+    Adjusted_R2 = round(c(
+      summary(pain_model)$adj.r.squared,
+      summary(demo_model)$adj.r.squared,
+      summary(both_model)$adj.r.squared
+    ), 4)
+  )
+  
+  print(comparison)
+  
+  cat("\nDoes adding reported symptoms improve the demographic model?\n")
+  anova(demo_model, both_model)
+  
+  return(list(
+    pain = pain_model,
+    demographics = demo_model,
+    combined = both_model,
+    comparison = comparison,
+    data = model_data
+  ))
 }

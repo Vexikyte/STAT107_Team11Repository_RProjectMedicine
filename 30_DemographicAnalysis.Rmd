@@ -81,4 +81,28 @@ aggregate(bmi ~ back_pain, data = clean_data, mean)
 round(prop.table(table(clean_data$back_pain, clean_data$sex), 1) * 100, 1)
 ```
 
-This file currently focuses on descriptive EDA. Our next step is to look into age, BMI, sex, and race/ethnicity together in regression models to look at their combined effects.
+This file currently focuses on descriptive EDA. Since the symptom groups have different average ages and BMIs, we will use regression models to see how demographics and reported symptoms relate to spinal mobility measurements.
+
+## 6. Compare symptoms and demographic regression models
+
+For every measurement, we built and compared three models: (1) reported symptoms alone, (2) demographics alone, and (3) both sets of predictors together, using the same group of participants for all three. We used adjusted R-squared to compare overall fit while accounting for the number of predictors, and ran a nested ANOVA to check whether adding the screening response significantly improves the demographic model under a standard linear regression.
+
+### Lumbar flexion
+
+```{r lumbar-regression}
+lumbar_results <- compare_demographic_models(clean_data, "lumbar_flexion_cm")
+summary(lumbar_results$combined)
+confint(lumbar_results$combined, "back_painYes")
+anova(lumbar_results$demographics, lumbar_results$combined)
+```
+
+### Chest expansion
+
+```{r chest-regression}
+chest_results <- compare_demographic_models(clean_data, "chest_expansion_cm")
+summary(chest_results$combined)
+confint(chest_results$combined, "back_painYes")
+anova(chest_results$demographics, chest_results$combined)
+```
+
+The `back_painYes` coefficient shows how the Yes and No screening groups compare after controlling for our demographic variables. Just because the adjusted R-squared difference is little doesn't mean there's no relationship at all. Our p-values and confidence intervals don't account for NHANES's survey design because the data relies on clustered regional sampling and specific population weights rather than a simple random sample. Because of this, our findings can't be generalized for the whole U.S.
