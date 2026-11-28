@@ -130,20 +130,20 @@ prepare_model_data <- function(data, measurement, extra = character(0)) {
 cv_rmse <- function(data, formula, folds = 5) {
   
   fold_id <- sample(rep(1:folds, length.out = nrow(data)))
-  differences <- rep(NA_real_, nrow(data))
+  errors <- c()
   response <- all.vars(formula)[1]
   
   for (i in 1:folds) {
-    train_data <- data[fold_id != i, ]
-    test_data <- data[fold_id == i, ]
+    train <- data[fold_id != i, ]
+    test <- data[fold_id == i, ]
     
-    model <- lm(formula, data = train_data)
-    predicted <- predict(model, newdata = test_data)
+    model <- lm(formula, data = train)
+    predicted <- predict(model, newdata = test)
     
-    differences[fold_id == i] <- test_data[[response]] - predicted
+    errors <- c(errors, (test[[response]] - predicted)^2)
   }
   
-  return(sqrt(mean(differences^2)))
+  return(sqrt(mean(errors)))
 }
 
 
@@ -210,9 +210,10 @@ compare_demographic_models <- function(data, measurement) {
 plot_demographic_diagnostics <- function(model) {
   
   old_layout <- par("mfrow")
-  on.exit(par(mfrow = old_layout))
   par(mfrow = c(1, 2))
   
   plot(model, which = 1)
   plot(model, which = 2)
+  
+  par(mfrow = old_layout)
 }
