@@ -122,6 +122,31 @@ prepare_model_data <- function(data, measurement, extra = character(0)) {
 }
 
 
+# Estimates prediction error using cross-validation.
+# Input a dataset, regression formula, and number of folds.
+# Folds is defaulted to 5.
+# Outputs the root mean squared error (RMSE).
+
+cv_rmse <- function(data, formula, folds = 5) {
+  
+  fold_id <- sample(rep(1:folds, length.out = nrow(data)))
+  differences <- rep(NA_real_, nrow(data))
+  response <- all.vars(formula)[1]
+  
+  for (i in 1:folds) {
+    train_data <- data[fold_id != i, ]
+    test_data <- data[fold_id == i, ]
+    
+    model <- lm(formula, data = train_data)
+    predicted <- predict(model, newdata = test_data)
+    
+    differences[fold_id == i] <- test_data[[response]] - predicted
+  }
+  
+  return(sqrt(mean(differences^2)))
+}
+
+
 # Compares three regression models using the same participants.
 # Input a dataset and the measurement to examine.
 # Compares symptoms, demographics, and both combined.
@@ -155,13 +180,18 @@ compare_demographic_models <- function(data, measurement) {
       summary(pain_model)$adj.r.squared,
       summary(demo_model)$adj.r.squared,
       summary(both_model)$adj.r.squared
-    ), 4)
+    ), 4),
+    CV_RMSE = round(c(
+      cv_rmse(model_data, formula(pain_model)),
+      cv_rmse(model_data, formula(demo_model)),
+      cv_rmse(model_data, formula(both_model))
+    ), 3)
   )
   
   print(comparison)
   
   cat("\nDoes adding reported symptoms improve the demographic model?\n")
-  anova(demo_model, both_model)
+  print(anova(demo_model, both_model))
   
   return(list(
     pain = pain_model,
@@ -170,4 +200,19 @@ compare_demographic_models <- function(data, measurement) {
     comparison = comparison,
     data = model_data
   ))
+}
+
+
+# Displays diagnostic plots for a regression model.
+# Input a fitted regression model.
+# Outputs a residual plot and a normal Q-Q plot.
+
+plot_demographic_diagnostics <- function(model) {
+  
+  old_layout <- par("mfrow")
+  on.exit(par(mfrow = old_layout))
+  par(mfrow = c(1, 2))
+  
+  plot(model, which = 1)
+  plot(model, which = 2)
 }

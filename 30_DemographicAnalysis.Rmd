@@ -106,3 +106,24 @@ anova(chest_results$demographics, chest_results$combined)
 ```
 
 The `back_painYes` coefficient shows how the Yes and No screening groups compare after controlling for our demographic variables. Just because the adjusted R-squared difference is little doesn't mean there's no relationship at all. Our p-values and confidence intervals don't account for NHANES's survey design because the data relies on clustered regional sampling and specific population weights rather than a simple random sample. Because of this, our findings can't be generalized for the whole U.S.
+
+## 7. Cross-validation and regression assumptions
+
+We used our adjusted R-squared to see how well our models fit our main data, then tested them on hidden chunks of data as a second check. We also looked at average prediction errors (RMSE), smaller errors mean better predictions, though it still doesn't prove cause and effect.
+
+```{r cv-comparisons}
+lumbar_results$comparison
+chest_results$comparison
+```
+
+We checked the combined model's diagnostic plots for any curved residual patterns, uneven error spread, or major deviations from normality.
+
+```{r lumbar-diagnostics, fig.width=10, fig.height=4}
+plot_demographic_diagnostics(lumbar_results$combined)
+```
+
+```{r chest-diagnostics, fig.width=10, fig.height=4}
+plot_demographic_diagnostics(chest_results$combined)
+```
+
+This model assumes our data follows a clear pattern and that its prediction mistakes are random and evenly spread out. Also, because NHANES collects data by grouping people from specific neighborhoods rather than picking them totally at random, our normal p-values and errors can't speak for the entire country. Instead, we're treating them as exploratory findings for our study sample rather than an estimate for the whole US Population.
