@@ -217,3 +217,149 @@ plot_demographic_diagnostics <- function(model) {
   
   par(mfrow = old_layout)
 }
+
+
+# -----------------------------------------
+# Sensitivity analysis
+# -----------------------------------------
+
+# Checks whether adding height changes the regression model.
+# Input a dataset and the measurement to examine.
+# Outputs a comparison table for the models with and without height.
+
+check_height_adjustment <- function(data, measurement) {
+  
+  model_data <- prepare_model_data(data, measurement, "height_cm")
+  
+  model1 <- lm(
+    reformulate(c("back_pain", "age_years", "bmi", "sex", "race_ethnicity"),
+                measurement),
+    data = model_data
+  )
+  
+  model2 <- lm(
+    reformulate(c("back_pain", "age_years", "bmi", "sex", "race_ethnicity",
+                  "height_cm"), measurement),
+    data = model_data
+  )
+  
+  results <- data.frame(
+    Model = c("Without height", "With height"),
+    N = nrow(model_data),
+    Adjusted_R2 = round(c(
+      summary(model1)$adj.r.squared,
+      summary(model2)$adj.r.squared
+    ), 4),
+    Pain_Coefficient = round(c(
+      coef(model1)["back_painYes"],
+      coef(model2)["back_painYes"]
+    ), 3)
+  )
+  
+  print(results)
+  
+  return(results)
+}
+
+
+# Checks whether removing the highest 1% of BMI values changes the results.
+# Input a dataset and the measurement to examine.
+# Outputs a comparison table for the two regression models.
+
+check_high_bmi <- function(data, measurement) {
+  
+  model_data <- prepare_model_data(data, measurement)
+  
+  cutoff <- quantile(model_data$bmi, 0.99)
+  filtered_data <- model_data[model_data$bmi <= cutoff, ]
+  
+  model_formula <- reformulate(
+    c("back_pain", "age_years", "bmi", "sex", "race_ethnicity"),
+    measurement
+  )
+  
+  model1 <- lm(model_formula, data = model_data)
+  model2 <- lm(model_formula, data = filtered_data)
+  
+  results <- data.frame(
+    Sample = c("All valid BMI", "Exclude top 1% BMI"),
+    N = c(nrow(model_data), nrow(filtered_data)),
+    Adjusted_R2 = round(c(
+      summary(model1)$adj.r.squared,
+      summary(model2)$adj.r.squared
+    ), 4),
+    Pain_Coefficient = round(c(
+      coef(model1)["back_painYes"],
+      coef(model2)["back_painYes"]
+    ), 3)
+  )
+  
+  cat("BMI cutoff for sensitivity check:", round(cutoff, 2), "\n")
+  print(results)
+  
+  return(results)
+}
+
+
+# -----------------------------------------
+# Logistic regression models
+# -----------------------------------------
+
+# Compares logistic regression models for occiput-to-wall measurements.
+# Input a dataset containing occiput-to-wall measurements.
+# Separates participants into two groups using a 0.05 cm cutoff.
+# Outputs the logistic models, model comparison, and odds ratio.
+
+compare_occiput_models <- function(data) {
+  
+  model_data <- prepare_model_data(data, "occiput_wall_cm")
+  
+  model_data$wall_positive <- ifelse(
+    model_data$occiput_wall_cm > 0.05, 1, 0
+  )
+  
+  cat("Occiput-to-wall groups (0.05 cm or less vs greater than 0.05 cm):\n")
+  print(table(model_data$wall_positive))
+  
+  demo_model <- glm(
+    wall_positive ~ age_years + bmi + sex + race_ethnicity,
+    data = model_data,
+    family = binomial()
+  )
+  
+  both_model <- glm(
+    wall_positive ~ back_pain + age_years + bmi + sex + race_ethnicity,
+    data = model_data,
+    family = binomial()
+  )
+  
+  cat("\nAIC for each logistic model (lower is better):\n")
+  print(AIC(demo_model, both_model))
+  
+  cat("\nDoes adding symptom screening improve the model?\n")
+  print(anova(demo_model, both_model, test = "Chisq"))
+  
+  coefficients <- summary(both_model)$coefficients
+  
+  estimate <- coefficients["back_painYes", "Estimate"]
+  standard_error <- coefficients["back_painYes", "Std. Error"]
+  
+  lower <- exp(estimate - 1.96 * standard_error)
+  odds <- exp(estimate)
+  upper <- exp(estimate + 1.96 * standard_error)
+  
+  odds_ratio <- c(
+    Lower_95 = lower,
+    Odds_Ratio = odds,
+    Upper_95 = upper
+  )
+  
+  cat("\nExploratory odds ratio for symptom screening (Yes vs No):\n")
+  print(round(odds_ratio, 3))
+  
+  return(list(
+    demographics = demo_model,
+    combined = both_model,
+    n = nrow(model_data)
+  ))
+}

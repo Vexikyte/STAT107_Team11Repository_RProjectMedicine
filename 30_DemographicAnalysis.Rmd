@@ -127,3 +127,58 @@ plot_demographic_diagnostics(chest_results$combined)
 ```
 
 This model assumes our data follows a clear pattern and that its prediction mistakes are random and evenly spread out. Also, because NHANES collects data by grouping people from specific neighborhoods rather than picking them totally at random, our normal p-values and errors can't speak for the entire country. Instead, we're treating them as exploratory findings for our study sample rather than an estimate for the whole US Population.
+
+## 8. Additional checks
+
+We also ran a few extra tests to see if changing how we set up our model would completely change our results. These backup tests are just to be thorough, so our original model remains our main focus.
+
+### Adjusting for height
+
+Since height might also play a role in spinal mobility, we checked if adding it changes our results. We used the exact same people for both models to keep it a fair test, making sure any differences weren't just caused by a changing group size.
+
+```{r height-check}
+check_height_adjustment(clean_data, "lumbar_flexion_cm")
+check_height_adjustment(clean_data, "chest_expansion_cm")
+```
+
+### Unusually high BMI observations
+
+We also temporarily dropped the top 1% of highest BMI values just to see if a few extreme data points were throwing off our results. Since this smaller group has fewer people, a better R-squared value doesn't mean our model improved, it's just a quick check to make sure our main findings hold up.
+
+```{r bmi-sensitivity}
+check_high_bmi(clean_data, "lumbar_flexion_cm")
+check_high_bmi(clean_data, "chest_expansion_cm")
+```
+
+### Occiput-to-wall distance
+
+Since most participants measured zero (meaning their head can touch the wall normally), a standard model doesn't work well here. Instead, we simply checked whether someone was at zero or had any distance above zero. We lose the exact measurements of how far off they are, so this is just an extra side check rather than our main focus.
+
+```{r occiput-logistic}
+occiput_results <- compare_occiput_models(clean_data)
+```
+
+## 9. Combined Summary of Results
+
+Here is an overall summary of all the values we calculated from our models.
+
+```{r final-comparison}
+for (result in list(lumbar_results, chest_results)) {
+  table <- result$comparison
+  measurement <- all.vars(formula(result$combined))[1]
+  demo_r2 <- table$Adjusted_R2[table$Model == "Demographics only"]
+  pain_r2 <- table$Adjusted_R2[table$Model == "Symptoms only"]
+  both_r2 <- table$Adjusted_R2[table$Model == "Both"]
+  demo_rmse <- table$CV_RMSE[table$Model == "Demographics only"]
+  both_rmse <- table$CV_RMSE[table$Model == "Both"]
+
+  cat("\nOutcome:", measurement, "\n")
+  cat("Participants:", table$N[1], "\n")
+  cat("Adjusted R-squared: symptoms", pain_r2,
+      ", demographics", demo_r2, ", both", both_r2, "\n")
+  cat("CV RMSE: demographics", demo_rmse,
+      ", both", both_rmse, "\n")
+}
+```
+
+## 10. Limitations and what this means for our project?
