@@ -43,6 +43,8 @@ plot_demographic_scatter(clean_data, "age_years", "chest_expansion_cm",
                          "Age (years)", "Chest expansion (cm)")
 ```
 
+Looking at both scatterplots, we can see that lumbar flexion and chest expansion generally decrease as age increases. However, there is still a lot of variation between participantsas we see how people of same ages have different lumbar flexion or chest expansion. This suggests that age has a relationship with spinal mobility, but age alone isn't enough to explain the differences we see.
+
 ## 3. BMI and physical measurements
 
 We check BMI in the same way. The BMI distribution has some high values, so those points are worth noticing when we're looking at our trendline.
@@ -53,6 +55,8 @@ plot_demographic_scatter(clean_data, "bmi", "lumbar_flexion_cm",
 plot_demographic_scatter(clean_data, "bmi", "chest_expansion_cm",
                          "BMI", "Chest expansion (cm)")
 ```
+
+Our BMI scatterplots show two different trends. As BMI increases, lumbar flexion generally increases, while chest expansion generally decreases. This is interesting because it shows that BMI doesn't have the same relationship with lumbar flexion and chest expansion. There is still a decent amount of variation in both graphs, so BMI alone can't fully explain these measurements as well.
 
 ## 4. Sex and race/ethnicity groups
 
@@ -71,6 +75,8 @@ plot_demographic_box(clean_data, "race_ethnicity", "chest_expansion_cm",
                      horizontal = TRUE)
 ```
 
+From our group summaries, we can see that males and females had a mean lumbar flexion measurement not far apart, with only a 0.04 cm difference. We noticed a larger difference when we compared chest expansion with different race/ethnicity groups. However, these differences could also be related to age, BMI, or other characteristics, so we can't assume that race or ethnicity itself explains the differences.
+
 ## 5. Demographics and symptom screening
 
 If the symptom groups have different average ages or BMIs, it makes comparing their spinal measurements directly much trickier.
@@ -81,7 +87,9 @@ aggregate(bmi ~ back_pain, data = clean_data, mean)
 round(prop.table(table(clean_data$back_pain, clean_data$sex), 1) * 100, 1)
 ```
 
-This file currently focuses on descriptive EDA. Since the symptom groups have different average ages and BMIs, we will use regression models to see how demographics and reported symptoms relate to spinal mobility measurements.
+Participants who reported ongoing symptoms were slightly older (45.58 vs. 43.10 years) and had a higher average BMI (30.18 vs. 28.92) than those without symptoms. This shows that outside factors like age and BMI might be influencing the connection we see between symptoms and spinal measurements.
+
+Since the symptom groups have different average ages and BMIs, we will now use regression models to see how demographics and reported symptoms relate to spinal mobility measurements.
 
 ## 6. Compare symptoms and demographic regression models
 
@@ -109,14 +117,14 @@ The `back_painYes` coefficient shows how the Yes and No screening groups compare
 
 ## 7. Cross-validation and regression assumptions
 
-We used our adjusted R-squared to see how well our models fit our main data, then tested them on hidden chunks of data as a second check. We also looked at average prediction errors (RMSE), smaller errors mean better predictions, though it still doesn't prove cause and effect.
+We used our adjusted R-squared value to compare how well our different regression models explained the variation in spinal measurements. A higher adjusted R-squared value means the model explains more variation while accounting for the number of predictors. We also used cross-validation RMSE to check how well the models predict measurements on data they weren't trained on. Lower RMSE values indicate a prediction more accurate.
 
 ```{r cv-comparisons}
 lumbar_results$comparison
 chest_results$comparison
 ```
 
-We checked the combined model's diagnostic plots for any curved residual patterns, uneven error spread, or major deviations from normality.
+Overall, background traits like age and BMI did a much better job of explaining spinal mobility than reported symptoms alone. Adding symptoms to the background model barely changed our R-squared value (increasing it by only 0.0006 for lower back flexion and 0.0002 for chest expansion) and didn't improve our prediction accuracy on unseen data. Basically, once you already know someone's basic demographics, asking about general symptoms doesn't  really add any new information. We checked the combined model's diagnostic plots for any curved residual patterns, uneven error spread, or major deviations from normality.
 
 ```{r lumbar-diagnostics, fig.width=10, fig.height=4}
 plot_demographic_diagnostics(lumbar_results$combined)
@@ -149,6 +157,8 @@ We also temporarily dropped the top 1% of highest BMI values just to see if a fe
 check_high_bmi(clean_data, "lumbar_flexion_cm")
 check_high_bmi(clean_data, "chest_expansion_cm")
 ```
+
+After adding height to our regression models, we noticed that our adjusted R-squared values increased slightly, but the coefficients for reported symptoms were basically identical. We saw the same general pattern after removing the highest 1% of BMI values. Overall, this shows that our findings on reported symptoms and spinal mobility don't really change much even when we make these adjustments.
 
 ### Occiput-to-wall distance
 
