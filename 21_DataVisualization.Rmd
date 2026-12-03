@@ -424,6 +424,111 @@ Everything here will be expanded on and further explored with more visualization
 
 ---
 
+## Region Analysis
+
+With the single-region associations considered, we'll proceed to investigating multi-region participant reports to see if they have any notable assoiation with spinal mobility measurements.
+
+For this, we'll revisit a barplot we generated before with the regions listed, except the table provides explicit frequencies to consider.
+
+```{r}
+valid_region_rows <- complete.cases(pain_regions)
+
+region_analysis <- yes_group[valid_region_rows, ]
+
+region_analysis$region_count <- rowSums(
+  pain_regions[valid_region_rows, ]
+)
+
+region_analysis$region_count_group <- factor(
+  region_analysis$region_count,
+  levels = 1:7
+)
+
+table(region_analysis$region_count_group)
+
+cat("Participants with complete region responses:", nrow(region_analysis), "\n")
+cat("Participants excluded due to incomplete region responses:", sum(!valid_region_rows), "\n")
+```
+```{r}
+region_frequencies <- table(region_analysis$region_count_group)
+
+barplot(
+  region_frequencies,
+  main = "# of Reported Pain Regions",
+  xlab = "# of Pain Regions",
+  ylab = "# of Participants",
+  names.arg = 1:7,
+  col = "darkred"
+)
+```
+
+As reaffirmed, over half of the participants reported pain or stiffness for only one region. We'll explore the ~600 that have more than one reported region.
+
+```{r}
+measurements <- c(
+  "lumbar_flexion_cm",
+  "chest_expansion_cm",
+  "occiput_wall_cm"
+)
+
+measurement_labels <- c(
+  "Lumbar Flexion (cm)",
+  "Chest Expansion (cm)",
+  "Occiput-to-Wall Distance (cm)"
+)
+
+for (i in seq_along(measurements)) {
+  values <- region_analysis[[measurements[i]]]
+  valid_measurements <- is.finite(values)
+  values <- values[valid_measurements]
+  
+  groups <- droplevels(region_analysis$region_count_group[valid_measurements])
+  
+  group_counts <- table(groups)
+  
+  group_labels <- paste0(
+    names(group_counts),
+    "\n(n=", as.integer(group_counts), ")"
+  )
+  
+  boxplot(
+    values ~ groups,
+    main = paste(
+      measurement_labels[i],
+      "By # of Reported Pain Regions"
+    ),
+    xlab = "# of Reported Pain Regions",
+    ylab = measurement_labels[i],
+    names = group_labels,
+    col = "lightblue",
+    outline = FALSE
+  )
+  
+  stripchart(
+    values ~ groups,
+    vertical = TRUE,
+    method = "jitter",
+    add = TRUE,
+    pch = 16,
+    col = adjustcolor("black", alpha.f = 0.25),
+    cex = 0.6
+  )
+}
+```
+
+For participants that reported 1-5 regions, the median is fairly consistent between 3.5 and 4 cm for lumbar flexion.
+There is considerable overlap with the IQRs and their overall distributions.
+The median for 6 regions is relatively lower compared to the rest, though there are only 30 participants.
+The IQR for 7 regions has a considerably wider IQR, though only 14 participants.
+Observations were expected to be gradually more sensitive as frequency lowers from 1 to 7 regions.
+
+With chest expansion, results are also fairly similar to lumbar flexion, but in respect to chest expansion instead.
+With considerable overlap with the IQRs and their overall distributions, as well as stable medians and the natural sensitivity shift from 1 to 7 regions, there appears to be no dramatic shift in expectation as the frequency of regions becomes more scarce.
+
+As for occiput-to-wall distance, it's a commonality among most of the observations that values are compressed to 0, with the median and IQRs having no range or quantity. As such, they're largely aligned with what expectations were laid before them.
+
+Overall, without considering the seven possible regions themselves and their combinations, the frequency of reported pain or stiffness regions may have an association with spinal mobility measurements. It would be a large claim to state they had no association, but with the given information, it's inconclusive as to whether or not it is majorly significant, which aligns with the findings of the single-region analysis. 
+
 ## SECTION 2
 ## Demographic Explanations for Differences in Reported Prolonged Pain or Stiffness and Measurements
 
