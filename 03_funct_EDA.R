@@ -192,3 +192,34 @@ plot_histogram <- function(data, variable, label) {
     breaks = 20
   )
 }
+
+# Calculates the number of reported anatomical pain regions for each participant.
+# Requires complete responses across all seven regions.
+
+create_region_count <- function(data) {
+  
+  regions <- c(
+    "site_neck",
+    "site_upper_back",
+    "site_mid_back",
+    "site_low_back",
+    "site_buttocks",
+    "site_hip",
+    "site_rib_cage"
+  )
+  
+  valid_rows <- complete.cases(data[, regions])
+  
+  data$region_count <- NA_integer_
+  
+  data$region_count[valid_rows] <- rowSums(
+    data[valid_rows, regions]
+  )
+  
+  data$region_count_group <- factor(
+    data$region_count,
+    levels = 1:7
+  )
+  
+  return(data)
+}

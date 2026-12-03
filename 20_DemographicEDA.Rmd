@@ -81,3 +81,93 @@ The largest group in our dataset is Non-Hispanic White, with our runnerups being
 ## Summary
 
 These graphs give us a background overview of the participants in our dataset. They show how age, BMI, sex, and race/ethnicity are distributed before we compare reported back pain with spinal examination measurements in `21_EDA.Rmd`.
+
+
+
+
+-----------------
+
+STORING THIS HERE FOR LATER
+
+## SECTION 2
+## Demographic Explanations for Differences in Reported Prolonged Pain or Stiffness and Measurements
+
+Alongside investigating how the physical examinations may be associated with reported prolonged pain or stiffness, we'll be exploring confounding demographic variables that may potentially yield stronger or challenging explanations for the relationships we discover in previous observations.
+
+```{r}
+head(clean_data[c("age_years", "bmi", "sex", "race_ethnicity")])
+```
+
+As established before, the ages of the dataset range from 20-69.
+
+We'll be investigating BMI, sex and ethnicity as other explanatory variables alongside age, as well as seeing their general distributions.
+
+```{r}
+cat("Summary of Age\n")
+summary(clean_data$age_years)
+
+cat("Summary of BMI\n")
+summary(clean_data$bmi)
+
+cat("Summary of Sex\n")
+summary(clean_data$sex)
+prop.table(table(clean_data$sex)) * 100
+
+cat("Summary of Race/Ethnicity\n")
+summary(clean_data$race_ethnicity)
+prop.table(table(clean_data$race_ethnicity)) * 100
+
+sum(is.na(clean_data$age_years))
+sum(is.na(clean_data$bmi))
+sum(is.na(clean_data$sex))
+sum(is.na(clean_data$race_ethnicity))
+```
+BMI has 39 missing data values, so we'll make sure to exclude them when computing visualizations.
+The average age is 43.8, and the average BMI is 29.29.
+BMI seems to have an outlier of 84.87, which is substantially higher compared to the remaining data for BMI. The data for BMI may be right-skewed.
+There also seems to be a simple majority of female participants in the survey, by around 160.
+As for race/ethnicity, a majority of the participants are non-hispanic White, at 44.11%. The remaining subgroups are 20% and below, with Non-Hispanic Black, Other Hispanic and Mexican American, as well as an option for Other. There may be ethnic disparities in the data despite the survey aiming for more sampling in specific ethnic groups and other subgroups.
+
+## Age Distribution
+
+```{r}
+mean(clean_data$age_years, na.rm = TRUE)
+median(clean_data$age_years, na.rm = TRUE)
+
+plot_histogram(clean_data, "age_years", "Age (years)")
+```
+
+The participants are between 20 and 69 years old, and their average/mean age is about 43.83 years while our median age is 44. Based on the distribution in the histogram, it appears the data is relatively unique, perhaps being slightly skewed to the right. A majority of the participants appear to be around 20-22, with lesser data at the right bound for 69. It's possible that the absence of data past 69 was an explicit design constraint, and it was never up for consideration for this particular survey.
+
+## BMI Distribution
+
+```{r}
+mean(clean_data$bmi, na.rm = TRUE)
+median(clean_data$bmi, na.rm = TRUE)
+
+plot_histogram(clean_data, "bmi", "BMI")
+```
+
+The average/mean BMI is about 29.29 while our median is 28.19. Our histogram shows the BMI Distribution of our participants, the frequency of participants in each BMI range. We can clearly see how this histogram is skewed right, with a bulk of our data concentrating around a BMI of 20-35, the participants aren't restricted to a single bin range like standard, overweight or underweight. Some participants in particular are extreme outliers, numbering from 60 to 80, which may impose unique anomalies compared to the rest of the distribution.
+
+## Sex Distribution
+
+```{r}
+get_category_info(clean_data, "sex")
+plot_category_bar(clean_data, "sex", "Sex")
+```
+
+There are 2,418 male participants and 2,583 female participants. Both are almost equal, but females have 165 more participants than male participants. Because sex tends to be distinctive as a biological attribute, it may be worth separating the two for some analyses to see if they differ when it comes to questionnaire responses or physical examinations. They can still be studied as one sex-blind group, but it would be worth investigating differences.
+
+## Race/Ethnicity Distribution
+
+```{r}
+get_category_info(clean_data, "race_ethnicity")
+plot_category_bar(clean_data, "race_ethnicity", "Race/Ethnicity", horizontal = TRUE)
+```
+
+The largest group in our dataset is Non-Hispanic White, with our runner-ups being Mexican American and Non-Hispanic Black participants. The groups have different sample sizes, which is useful to know before we finalize results with all our data and groups. The survey was aimed to have more data when it came to minority ethnicities, though it appears that a majority of participants were Caucasian. We'll have to consider if there may be differences between ethnicities when it comes to health, though such readings would require strong contextualization since ethnicity itself isn't a sound judgment for health. Regardless, it's important to have good ethnic coverage in surveys so it can be arguably generalized for a population, since not everyone in America is Caucasian, and claims could be made toward biased analyses. However for the research question, this is a separate matter that is different from finding association.
+
+## Summary
+
+Overall, with age being a relatively uniform distribution, the variables BMI, ethnicity and sex have significant sample differences. It's not established yet if these variables have any association with reported prolonged pain or stiffness, nor is it known if they relate to measurements. The next natural step is to bring in the arguments of the research question to see how they compare.
