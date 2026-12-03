@@ -17,13 +17,16 @@ This GitHub repo is for Team 11's STAT107 R project. Team members are Ethan Ball
 
 | File | Role |
 
+| DATASETS
 | `data/ARQ_F.xpt` | NHANES 2009-2010 arthritis questionnaire |
 | `data/ARX_F.xpt` | NHANES 2009-2010 arthritis body measures (spinal exam) |
 | `data/DEMO_F.xpt` | NHANES 2009-2010 demographics and survey design variables |
 | `data/BMX_F.xpt` | NHANES 2009-2010 body measures (height, weight, BMI) |
 
+| PACKAGES
 | `00_requirements.R` | Installs and loads the required packages |
 
+| FUNCTIONS
 | `01_funct_DataIntegration.R` | Function for merging the datasets |
 | `02_funct_DataCleaning.R` | Functions for cleaning the data |
 | `03_funct_EDA.R` | Functions for EDA, including grouping participants, calculating summary statistics, and generating visualizations |
@@ -31,24 +34,31 @@ This GitHub repo is for Team 11's STAT107 R project. Team members are Ethan Ball
 | `05_funct_SymptomAnalysis.R` | Functions for the symptom description analysis, like the inflammatory back pain signs, symptom plots, and regression tests |
 | `06_funct_RegionalAnalysis.R` | Functions for the reported regional analysis, with diagostic and reference functions |
 
+| CLEANING
 | `11_DataCleaning.Rmd` | Merges and cleans the data, then creates `12_DataSaving.RData` |
 | `11_DataCleaning.html` | Knitted output of the data cleaning steps and checks |
 
+| CLEANED DATA
 | `12_DataSaving.RData` | Saved cleaned data, used by all later files |
 
+| EDA
 | `20_DemographicEDA.Rmd` | To Be Filled
 | `21_RegionalEDA.Rmd` | To Be Filled
 | `22_SymptomEDA.Rmd` | To Be Filled
 
+| ANALYSIS: DEMOGRAPHIC
 | `30_DemographicAnalysis.Rmd` | Demographic and symptom-screening model comparisons, diagnostic plots, and sensitivity analyses |
 | `30_DemographicAnalysis.pdf` | Knitted version of `30_DemographicAnalysis.Rmd` - Demographic and symptom-screening model comparisons, diagnostic plots, and sensitivity analyses |
 
+| ANALYSIS: REGIONAL
 | `31_RegionalAnalysis.Rmd` | To Be Filled
 | `31_RegionalAnalysis.pdf` | To Be Filled
 
+| ANALYSIS: SYMPTOM
 | `32_SymptomAnalysis.Rmd` | EDA and analysis of the symptom description questions (morning stiffness, pain with rest and exercise, waking up at night) compared to spinal mobility |
 | `32_SymptomAnalysis.pdf` | To Be Filled
 
+| FINAL REPORT
 | `FinalReport.Rmd` | The written project report, using the cleaned data and EDA functions to create its tables and figures |
 | `FinalReport.pdf` | Knitted PDF of the final report |
 

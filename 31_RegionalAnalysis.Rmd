@@ -13,6 +13,7 @@ knitr::opts_chunk$set(echo = TRUE)
 load("12_DataSaving.RData")
 source("00_requirements.R")
 source("03_funct_EDA.R")
+source("06_funct_RegionalAnalysis.R")
 ```
 
 ## Analysis of Reported Regions for Pain and Stiffness
@@ -36,12 +37,19 @@ names(clean_data)
 head(clean_data)
 ```
 
-Dataset's imported correctly. Now we'll set variables to use later.
+Dataset is imported correctly. Now we'll set variables and references to use later. The variables that currently exist can be grouped up appropriately.
+
+## Preparing Anatomical Region Data
 
 ```{r}
 regions <- c(
-  "site_neck", "site_upper_back", "site_mid_back",
-  "site_low_back", "site_buttocks", "site_hip", "site_rib_cage"
+  "site_neck",
+  "site_upper_back",
+  "site_mid_back",
+  "site_low_back",
+  "site_buttocks",
+  "site_hip",
+  "site_rib_cage"
 )
 
 measurements <- c(
@@ -49,7 +57,22 @@ measurements <- c(
   "chest_expansion_cm",
   "occiput_wall_cm"
 )
+
+region_analysis <- prepare_region_data(clean_data, regions)
+
+dim(region_analysis)
+lapply(region_analysis[regions], table, useNA = "ifany")
 ```
+
+We'll establish the analytical population by restricting analysis to participants that answerwed Yes to the prolonged back-pain screening question, as well as necessitating complete responses across all seven anatomical regions. We'll also convert logical region indicators into integer binary values 0 and 1.
+
+As explained in cleaning and EDA, participants that had screened negative to the question weren't asked detailed regional questions, so their missing responses can't be interpreted as an absence of pain in those regions. Overall, our sample has participants where the anatomical comparisons may be meaningful.
+
+As for the interpretation of the regional frequencies, lower back pain was most frequently reported, being 2/3rds of participants, with regions like rib-cage pain being less frequent; around 5.1%. Similar results were discovered in EDA. Because of such findings, we need to understand that estimates involving rib-cage pain may be more imprecise due to relatively few participants reporting them; similar to the volatility of specific visuals from EDA.
+
+The seven indicators represent overlapping anatomical reports, not seven mutually exclusive participant groups.
+
+## Region Frequency
 
 For all participants with complete responses across the seven regions reported, we'll calculate the number of regions reported.
 
@@ -57,18 +80,56 @@ For all participants with complete responses across the seven regions reported, 
 create_region_count(clean_data)
 ```
 
+The distinction between where participants reported pain, and how many regions they reported, is important. Regional indicators can examine the association of specific anatomical portions with mobility, while region count examines where the breadth of reported pain locations may too correspond to mobility differences.
+
+It's also important to clarify that the survey in general has questions that may obscure specific important details that aren't immediately implied by the resulting responses from participants, such as the severity of one's pain, or their clinical impairment. This will result the kind of claims that may be made from resulting analysis.
+
 ## Multi-Linear Regression for Anatomical Association with Measurements
 
+Because participants are allowed to report pain in multiple anatomical regions simultaneously, examining these regions independently wouldn't account for the kind of overlaps and intersectionalities between them. Utilizing MLR may allow us to estimate the association of each region, while holding the other six indicators constant.
+
+```{r}
+region_models <- fit_region_models(
+  region_analysis,
+  regions,
+  measurements
+)
+```
+
+```{r}
+for (variable in names(region_models)) {
+  cat("\n[==========]", variable, "[==========]\n")
+  print(summary(region_models[[variable]]))
+}
+```
+
+Overall, from the results of MLR, none of the three overall regression models were statistically significant at a 0.05 threshold. To add, the three models had explained less than 1% of the observed variation in their respective mobility measurements.
+
+It's plausible that the explanatory power of the seven anatomical indicators, when considered together within additive linear models, is quite limited.
 
 
 
+```{r}
+regional_results <- extract_region_results(
+  region_models,
+  regions
+)
 
+regional_results
+```
 
+```{r}
+plot_region_diagnostics(region_models)
+```
 
+```{r}
+region_correlations <- calculate_region_correlations(
+  region_analysis,
+  regions
+)
 
-
-
-
+region_correlations
+```
 
 
 
