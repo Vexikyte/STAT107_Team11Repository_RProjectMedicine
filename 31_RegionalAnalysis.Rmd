@@ -1,0 +1,79 @@
+---
+title: "31_RegionAnalysis"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Loading dataset
+
+```{r}
+load("12_DataSaving.RData")
+source("00_requirements.R")
+source("03_funct_EDA.R")
+```
+
+## Analysis of Reported Regions for Pain and Stiffness
+## Do reported regions by participants with prolonged back pain have a significant association with spinal mobility measurements?
+
+The following section will be dedicated to applying statistical tools to examine the physical regions and anatomical portions of regions that participants reported having pain or stiffness. Such information will be considered, alongside assumptions necessary to apply such tools, to examine potential associations between reported regions of pain or stiffness, and the spinal mobility measurements of the participants.
+
+As already recognized through EDA, stratifying and examining regions on a singular and multi-regional level did not bring forth majorly conclusive evidence that reinforced or challenged the research question. Association is something that likely exists to some degree, but the given data was largely inconclusive towards any arguments of major association. As such, the following tools will be utilized in conjunction to analyze the dataset.
+
+| Multi-Linear Regression
+
+| Spearman Correlation + ANOVA
+
+| Additional Diagnostics and Assumptive Checks
+
+These portions will serve to reinforce or question the research question, as well as our interpretations from our preliminary analysis. The results that are presented could considerably question things that may have been overlooked or understated with past examinations, and could spark discussion pertaining to what complexities haven't been considered.
+
+```{r}
+dim(clean_data)
+names(clean_data)
+head(clean_data)
+```
+
+Dataset's imported correctly. Now we'll set variables to use later.
+
+```{r}
+regions <- c(
+  "site_neck", "site_upper_back", "site_mid_back",
+  "site_low_back", "site_buttocks", "site_hip", "site_rib_cage"
+)
+
+measurements <- c(
+  "lumbar_flexion_cm",
+  "chest_expansion_cm",
+  "occiput_wall_cm"
+)
+```
+
+For all participants with complete responses across the seven regions reported, we'll calculate the number of regions reported.
+
+```{r}
+create_region_count(clean_data)
+```
+
+## Multi-Linear Regression for Anatomical Association with Measurements
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
