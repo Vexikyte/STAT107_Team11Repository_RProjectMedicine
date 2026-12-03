@@ -107,8 +107,6 @@ Overall, from the results of MLR, none of the three overall regression models we
 
 It's plausible that the explanatory power of the seven anatomical indicators, when considered together within additive linear models, is quite limited.
 
-
-
 ```{r}
 regional_results <- extract_region_results(
   region_models,
@@ -130,9 +128,46 @@ region_correlations <- calculate_region_correlations(
 
 region_correlations
 ```
+```{r}
+create_region_count(clean_data)
 
+region_analysis <- add_region_count(region_analysis, regions)
 
+table(region_analysis$region_count, useNA = "ifany")
+```
 
+## Spearman Correlation: Region Count and Mobility
+
+```{r}
+spearman_results <- test_region_count_spearman(
+  region_analysis,
+  measurements
+)
+
+spearman_results
+```
+
+## ANOVA: Mobility Across Region-Count Groups
+
+```{r}
+anova_results <- test_region_count_anova(
+  region_analysis,
+  measurements
+)
+
+anova_results
+```
+
+## Descriptive Statistics by Region Count
+
+```{r}
+region_count_summaries <- summarize_region_count(
+  region_analysis,
+  measurements
+)
+
+region_count_summaries
+```
 
 
 
