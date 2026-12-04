@@ -1,0 +1,191 @@
+---
+title: "Symptom Description EDA"
+output:
+  html_document: default
+  pdf_document: default
+date: "2026-12-04"
+---
+
+## Purpose
+
+So far, we've compared spinal mobility using the main screening question (prolonged pain or stiffness, yes or no) and the regions where people said they had pain. But the questionnaire also asked people to describe their symptoms, like how long their morning stiffness lasts, when in the day their pain changes, if rest or exercise helps, and if it wakes them up at night.
+
+In this file, we do the EDA for these symptom questions with plots and summaries. Then `32_SymptomAnalysis.Rmd` uses regression models to check if what we see here still holds up after accounting for age, sex and BMI.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+source("00_requirements.R")
+source("05_funct_SymptomAnalysis.R")
+load("12_DataSaving.RData")
+```
+
+## 1. Who answered the symptom questions?
+
+Only people who said they had prolonged pain or stiffness got asked the symptom questions. We also found in data cleaning that 85 of them got skipped past these questions because they only marked their hip or rib cage. So we use the `symptoms_asked` variable we made during cleaning to only keep the people who actually got asked.
+
+```{r who-answered}
+symptom_data <- clean_data %>%
+  filter(symptoms_asked)
+
+nrow(symptom_data)
+```
+
+This leaves us with 1,398 people. Since everyone here already has prolonged pain or stiffness, all of our comparisons in this file are between people who have symptoms, just described differently. We're not comparing people with pain to people without pain here.
+
+```{r missing-symptoms}
+symptom_questions <- c("morning_stiffness", "pain_during_day", "pain_with_rest",
+                       "pain_wakes_at_night", "better_with_exercise")
+
+colSums(is.na(symptom_data[symptom_questions]))
+colSums(is.na(symptom_data[c("lumbar_flexion_cm", "chest_expansion_cm",
+                             "occiput_wall_cm")]))
+```
+
+Only 10 to 13 people are missing each symptom answer, and those are just the "Refused" and "Don't know" answers we took out during cleaning. Lumbar flexion and chest expansion are missing for 105 and 112 people because some exams weren't fully finished, and occiput-to-wall is only missing for 19. Each model below only uses the people who have everything it needs.
+
+## 2. How did participants describe their symptoms?
+
+```{r symptom-bars, fig.width=10, fig.height=8}
+par(mfrow = c(2, 3))
+plot_symptom_bar(symptom_data, "morning_stiffness", "Morning Stiffness")
+plot_symptom_bar(symptom_data, "pain_during_day", "Pain Over the Day")
+plot_symptom_bar(symptom_data, "pain_with_rest", "Pain With Rest or Sleep")
+plot_symptom_bar(symptom_data, "pain_wakes_at_night", "Pain Wakes at Night")
+plot_symptom_bar(symptom_data, "better_with_exercise", "Better With Exercise")
+par(mfrow = c(1, 1))
+```
+
+Some things we noticed:
+
+- **Morning stiffness** is pretty spread out across all the time lengths. Only 169 people (about 12%) said they had no morning stiffness, and 254 said it lasts over 4 hours.
+- **Pain over the day** most often stays the same (555 people), and the fewest said it just varies with no pattern (145).
+- **Pain with rest or sleep** is split pretty evenly between increasing, decreasing and staying the same, and only 49 people said they have no pain when resting.
+- **Night waking** is split almost in half, with 709 saying their pain wakes them up and 678 saying it doesn't.
+- **Exercise** helped most people. 912 said walking or stretching for half an hour makes their pain better, compared to 405 who said it doesn't.
+
+Since the answers are spread out, each question has enough people in each group for us to compare their spinal measurements.
+
+## 3. Do spinal measurements differ by symptom?
+
+Here we're focusing on lumbar flexion and chest expansion since they're continuous measurements. Occiput-to-wall is 0 for most people, so we look at it on its own in `32_SymptomAnalysis.Rmd`.
+
+### Morning stiffness
+
+```{r stiffness-boxplots, fig.width=10, fig.height=5}
+par(mfrow = c(1, 2))
+plot_measure_by_symptom(symptom_data, "morning_stiffness", "lumbar_flexion_cm",
+                        "Morning Stiffness", "Lumbar Flexion (cm)")
+plot_measure_by_symptom(symptom_data, "morning_stiffness", "chest_expansion_cm",
+                        "Morning Stiffness", "Chest Expansion (cm)")
+par(mfrow = c(1, 1))
+
+summarize_measure_by_group(symptom_data, "morning_stiffness", "lumbar_flexion_cm")
+```
+
+If longer morning stiffness meant a stiffer spine, we'd expect lumbar flexion to go down as the stiffness gets longer. But that's not what happens. The group means only go from 3.68 to 3.98 cm, they don't follow any order, and the boxes overlap almost completely. Chest expansion looks just as flat across the groups.
+
+### Pain with rest or sleep
+
+```{r rest-boxplots, fig.width=10, fig.height=5}
+par(mfrow = c(1, 2))
+plot_measure_by_symptom(symptom_data, "pain_with_rest", "lumbar_flexion_cm",
+                        "Pain With Rest", "Lumbar Flexion (cm)")
+plot_measure_by_symptom(symptom_data, "pain_with_rest", "chest_expansion_cm",
+                        "Pain With Rest", "Chest Expansion (cm)")
+par(mfrow = c(1, 1))
+
+summarize_measure_by_group(symptom_data, "pain_with_rest", "lumbar_flexion_cm")
+```
+
+People whose pain goes down with rest have the highest average lumbar flexion (4.00 cm), and people whose pain gets worse with rest have one of the lowest (3.75 cm). That kind of makes sense, since pain that gets worse with rest is one of the signs doctors connect to inflammatory back pain. But the difference is only about a quarter of a centimeter, and the boxes still overlap a lot.
+
+### Pain wakes at night
+
+```{r night-boxplots, fig.width=10, fig.height=5}
+par(mfrow = c(1, 2))
+plot_measure_by_symptom(symptom_data, "pain_wakes_at_night", "lumbar_flexion_cm",
+                        "Night Waking", "Lumbar Flexion (cm)")
+plot_measure_by_symptom(symptom_data, "pain_wakes_at_night", "chest_expansion_cm",
+                        "Night Waking", "Chest Expansion (cm)")
+par(mfrow = c(1, 1))
+
+summarize_measure_by_group(symptom_data, "pain_wakes_at_night", "lumbar_flexion_cm")
+```
+
+People whose pain wakes them up at night have slightly lower lumbar flexion (3.77 cm) than people whose pain doesn't (3.89 cm). But again, the boxplots look almost the same.
+
+### Better with exercise
+
+```{r exercise-boxplots, fig.width=10, fig.height=5}
+par(mfrow = c(1, 2))
+plot_measure_by_symptom(symptom_data, "better_with_exercise", "lumbar_flexion_cm",
+                        "Better With Exercise", "Lumbar Flexion (cm)")
+plot_measure_by_symptom(symptom_data, "better_with_exercise", "chest_expansion_cm",
+                        "Better With Exercise", "Chest Expansion (cm)")
+par(mfrow = c(1, 1))
+
+summarize_measure_by_group(symptom_data, "better_with_exercise", "chest_expansion_cm")
+```
+
+This is the biggest difference we found in the plots. People whose pain gets better with exercise have a higher average chest expansion (4.56 cm) than people whose pain doesn't (4.05 cm) or people who don't do these activities (3.88 cm). This could just be because people who stay active have better chest mobility in general, not because of their type of pain. Lumbar flexion barely changes between these groups though.
+
+Overall, most of the symptom descriptions don't really separate people's spinal measurements. The two that stand out a little are pain with rest (for lumbar flexion) and exercise (for chest expansion), so in `32_SymptomAnalysis.Rmd` we test if these still hold up after accounting for demographics.
+
+## 4. Inflammatory-type back pain
+
+Doctors usually look at a combination of symptoms instead of just one to recognize inflammatory back pain, which is the type of back pain connected to conditions that make the spine less mobile over time. The Berlin criteria (Rudwaleit et al., 2006) use four signs, and if someone has at least two of them, they count as having inflammatory-type back pain:
+
+- Morning stiffness lasting longer than 30 minutes
+- Pain that improves with exercise but not with rest
+- Pain that wakes them in the second half of the night (we use waking after 4 or more hours of sleep)
+- Buttock pain that switches between sides
+
+Our questionnaire asked about all four, so we can make this grouping ourselves. If someone wasn't asked one of the questions (like the buttock question for people who didn't mark their buttocks), we count it as them not having that sign.
+
+```{r ibp-groups}
+symptom_data <- add_symptom_features(symptom_data)
+
+table(symptom_data$ibp_score)
+table(symptom_data$ibp_group)
+```
+
+640 people (about 46% of this group) meet the criteria for inflammatory-type back pain. This is just our own version based on the survey questions though, not an actual medical diagnosis.
+
+Before comparing the two groups' spinal measurements, we check if their demographics are different, since that could mess up a direct comparison.
+
+```{r ibp-demographics}
+aggregate(cbind(age_years, bmi) ~ ibp_group, data = symptom_data, mean)
+round(prop.table(table(symptom_data$ibp_group, symptom_data$sex), 1) * 100, 1)
+```
+
+Both groups have almost the same average age (45.3 years) and BMI (about 30.1 to 30.3). The inflammatory-type group has more women though (59.1% compared to 52.5%), so we account for sex in the models in `32_SymptomAnalysis.Rmd`.
+
+```{r ibp-boxplots, fig.width=10, fig.height=5}
+par(mfrow = c(1, 2))
+plot_measure_by_symptom(symptom_data, "ibp_group", "lumbar_flexion_cm",
+                        "Back Pain Type", "Lumbar Flexion (cm)")
+plot_measure_by_symptom(symptom_data, "ibp_group", "chest_expansion_cm",
+                        "Back Pain Type", "Chest Expansion (cm)")
+par(mfrow = c(1, 1))
+
+summarize_measure_by_group(symptom_data, "ibp_group", "lumbar_flexion_cm")
+summarize_measure_by_group(symptom_data, "ibp_group", "chest_expansion_cm")
+```
+
+Even with this more specific grouping, the two groups look really similar. The inflammatory-type group has slightly lower lumbar flexion (3.76 vs 3.90 cm) but slightly higher chest expansion (4.44 vs 4.33 cm), so the differences don't even go in the same direction.
+
+## 5. Saving the symptom data
+
+We save the symptom data with the inflammatory back pain signs added, so `32_SymptomAnalysis.Rmd` can load it without repeating these steps.
+
+```{r save-symptom-data}
+save(symptom_data, symptom_questions, file = "23_SymptomData.RData")
+```
+
+## Summary
+
+Most of the symptom descriptions don't really separate people's spinal measurements. The boxes overlap a lot for every question, and the group means are usually within a few tenths of a centimeter of each other. The two that stand out a little are pain with rest (for lumbar flexion) and exercise (for chest expansion). Even the inflammatory-type back pain group looks really similar to everyone else, and its differences don't even go in the same direction for both measurements.
+
+## Reference
+
+Rudwaleit, M., Metter, A., Listing, J., Sieper, J., & Braun, J. (2006). Inflammatory back pain in ankylosing spondylitis: A reassessment of the clinical history for application as classification and diagnostic criteria. *Arthritis & Rheumatism*, 54(2), 569-578.
