@@ -44,7 +44,8 @@ This GitHub repo is for Team 11's STAT107 R project. Team members are Ethan Ball
 | EDA
 | `20_DemographicEDA.Rmd` | To Be Filled
 | `21_RegionalEDA.Rmd` | To Be Filled
-| `22_SymptomEDA.Rmd` | To Be Filled
+| `22_SymptomEDA.Rmd` | EDA of the symptom description questions (morning stiffness, pain with rest and exercise, waking up at night) and the inflammatory back pain grouping, then creates `23_SymptomData.RData` |
+| `23_SymptomData.RData` | Saved symptom data, used by `32_SymptomAnalysis.Rmd` |
 
 | ANALYSIS: DEMOGRAPHIC
 | `30_DemographicAnalysis.Rmd` | Demographic and symptom-screening model comparisons, diagnostic plots, and sensitivity analyses |
@@ -55,7 +56,7 @@ This GitHub repo is for Team 11's STAT107 R project. Team members are Ethan Ball
 | `31_RegionalAnalysis.pdf` | To Be Filled
 
 | ANALYSIS: SYMPTOM
-| `32_SymptomAnalysis.Rmd` | EDA and analysis of the symptom description questions (morning stiffness, pain with rest and exercise, waking up at night) compared to spinal mobility |
+| `32_SymptomAnalysis.Rmd` | Regression tests of whether the symptom descriptions are related to spinal mobility after accounting for age, sex and BMI |
 | `32_SymptomAnalysis.pdf` | To Be Filled
 
 | FINAL REPORT
