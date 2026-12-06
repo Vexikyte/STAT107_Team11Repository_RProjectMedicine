@@ -25,15 +25,6 @@ Repo Link: https://github.com/Vexikyte/STAT107_Team11Repository_RProjectMedicine
 Note: The PDF version seems to have figure issues in formatting. The HTML version abides to the figure display better.
 The solution provided in the announcement wasn't very effective. If you want to observe a cleaner version of the report, observe the HTML version of its knit.
 
-# Executive Summary
-
-- Of 4999 participants from the dataset, 19.48% of the dataset; or 974 participants, had reported prolonged pain or stiffness with regions of their backs, necks or hips.
-- 1481 participants in the dataset had valid responses to regional pain inquiries, and among them, it was discovered that 65.8% of them reported lower-back pain for their most frequent region of pain or stiffness. This was followed by neck pain at 35.7%, and buttocks pain at 30%. It’s noted that participants were permitted to select all regions that applied, for such symptoms are not exclusive to one area.
-- Substantial overlap was discovered during initial comparisons for the physical examination measurements. Comparing the regions themselves had also provided limited visual evidence of consistent differences in mobility in correspondence to their respective pain regions.
-- The participants that met the criteria for the pain or stiffness screening had on average, higher age and BMI. These will warrant future exploratory analysis.
-
-Much of the results are preliminary, and as such, may be adjusted or revised in the future if evidence argues against existing interpretations.
-
 # Abstract
 
 The study will examine if reported pain regions from an NHANES survey are associated with differences in spinal mobility measurements for participants aged 20-69 during the 2009-2010 survey cycle. The dataset is a combination of questionnaire responses and physical examination data, specifically focusing on lumbar flexion, chest expansion and occiput-to-wall distance for non-subjective data. It will be investigated if subjective reports of prolonged pain or stiffness correspond to observable differences in physical mobility. Demographic considerations will also be investigated to scrutinize confounding variables.
@@ -46,19 +37,35 @@ Back pain is one of the most common health problems among adults, and in some ca
 
 To answer this, we compare people who reported prolonged low-back symptoms with people who did not, using three spinal measurements from a physical exam: lumbar flexion, chest expansion and occiput-to-wall distance. Because age, sex and height also affect how the spine moves, we include them so the comparison between groups is fair. This analysis could help doctors and researchers understand whether self-reported back pain lines up with measurable changes in the spine, which matters for how back pain is screened. Our goal is to test whether the groups differ, and to see how much of any difference remains after accounting for age, sex and body size.
 
+# Executive Summary
+
+- Of 4999 participants from the dataset, 19.48% of the dataset; or 974 participants, had reported prolonged pain or stiffness with regions of their backs, necks or hips.
+- 1481 participants in the dataset had valid responses to regional pain inquiries, and among them, it was discovered that 65.8% of them reported lower-back pain for their most frequent region of pain or stiffness. This was followed by neck pain at 35.7%, and buttocks pain at 30%. It’s noted that participants were permitted to select all regions that applied, for such symptoms are not exclusive to one area.
+- Substantial overlap was discovered during initial comparisons for the physical examination measurements. Comparing the regions themselves had also provided limited visual evidence of consistent differences in mobility in correspondence to their respective pain regions.
+- The participants that met the criteria for the pain or stiffness screening had on average, higher age and BMI. These will warrant future exploratory analysis.
+
+Much of the results are preliminary, and as such, may be adjusted or revised in the future if evidence argues against existing interpretations.
+
 # Data
 
-## What is NHANES, and why is the data credible for our research topic?
+## What is the National Health and Nutrition Examination Survey, and why is the data credible for our research topic?
 
-The datasets featured in the study were obtained via the National Health and Nutrition Examination Survey (NHANES), with the collection of the data being conducted by the CDC's National Center for Health Statistics. Data collection within NHANES is aimed to study a wide variety of health and medicinal topics across the U.S., not just the project's study of arthritis. The survey and examinations cover the arthritis survey cycle from 2009 to 2010, with examinees being adults ranging from age 20 to 69, with the data aimed to examine and study the health and nutritional status of the civilian, noninstitutionalized U.S. population. NHANES has been recognized for conducting continuous health surveys since 1999 with 2-year cycles, using a stratified multistage probability sampling approach to obtain a wide diversity of data. Demographic groups such as ethnic populations, age brackets and income differences were featured to have sufficiently large samples for diverse subgroups, using sampling weights to have subgroups statistically accountable for how they may represent the population, since some groups are deliberately oversampled to emphasize specific health characteristics. Overall, the organization and methodologies used for the data should allow sufficient research for the topic, since it provides a standardized and diverse source with surveys heavily considerate of representation and subgroup analysis.
+The datasets featured in the study were obtained via the National Health and Nutrition Examination Survey (NHANES), with the collection of the data being conducted by the CDC's National Center for Health Statistics. Data collection within NHANES is aimed to study a wide variety of health and medicinal topics across the U.S., not just the project's study of arthritis. The survey and examinations cover the arthritis survey cycle from 2009 to 2010, with examinees being adults ranging from age 20 to 69, with the data aimed to examine and study the health and nutritional status of the civilian, noninstitutionalized U.S. population. NHANES has been recognized for conducting continuous health surveys since 1999 with 2-year cycles, using a stratified multistage probability sampling approach to obtain a wide diversity of data. Demographic groups such as ethnic populations, age brackets and income differences were featured to have sufficiently large samples for diverse subgroups, using sampling weights to have subgroups statistically accountable for how they may represent the population, since some groups are deliberately over-sampled to emphasize specific health characteristics. Overall, the organization and methodologies used for the data should allow sufficient research for the topic, since it provides a standardized and diverse source with surveys heavily considerate of representation and subgroup analysis.
 
 ## Datasets
 
-We used four datasets from the NHANES 2009-2010 cycle for this project.
+We used four datasets from the NHANES 2009-2010 cycle for this project, derived from the following URLs:
 
+[ARQ_F](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/ARQ_F.htm)
 - **ARQ_F:** The arthritis questionnaire, which has 5,106 participants
+
+[ARX_f](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/ARX_F.htm)
 - **ARX_F:** The arthritis body exam, which measures spinal mobility for 5,001 participants
+
+[DEMO_F](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/DEMO_F.htm)
 - **DEMO_F:** Demographic info like age, sex, race/ethnicity, pregnancy status and survey weights
+
+[BMX_F](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BMX_F.htm)
 - **BMX_F:** Body measurements like height, weight and BMI
 
 All four datasets share the `SEQN` column, so we used it to join them together. Having both the questionnaire and the exam lets us compare what people said about their back pain with how their spine actually measured. We added the demographic and body measurement data later because things like age, sex and height naturally affect spinal mobility, so we need them to make fair comparisons between people.
@@ -97,7 +104,7 @@ knitr::include_graphics("images/plot1.png")
 
 The first point of interest for approaching the research question was to examine the three spinal mobility measurements provided in the dataset; comparing two particular groups. The 'yes' group referenced throughout the research is the group that met a specific criteria for a particular question: Whether or not they have experienced at least 6-weeks of prolonged pain or stiffness in any region. The 'no' group, while still containing data for study, are the participants that did not meet said criteria, and were not inquiried on particular questions that the 'yes' group has.
 
-The boxplots compare the 'yes' and 'no' groups for all three measurements: lumbar flexion, chest expansion, and occiput-to-wall. All units are in centimeters. Our inference for the data provided was that the groups would differ to some degree of significance, with the 'yes' group being spread away from an ideal measurement on average, while the 'no' group being spread towards ideal measurements.
+The boxplots compare the 'yes' and 'no' groups for all three measurements: lumbar flexion, chest expansion, and occiput-to-wall. All units are in centimeters. Our initial hypothesis for the data provided was that the groups would differ to some degree of significance, with the 'yes' group being spread away from an ideal measurement on average, while the 'no' group being spread towards ideal measurements.
 
 When it comes to the physical examinations, in terms of pain and stiffness:
 

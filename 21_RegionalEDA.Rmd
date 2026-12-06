@@ -137,6 +137,7 @@ boxplot(yes_group$occiput_wall_cm,
 par(mfrow = c(1, 1))
 
 ```
+
 The boxplot for lumbar flexion seems to reinforce the observation before, with lumbar flexion plots being virtually identical in all but outliers beyond the right whiskers. The No group has more observations beyond its right whisker, as opposed to the Yes group.
 
 In the No Group for chest expansion, the IQR is slightly wider and further to the right, with the same similar median. There are more observations with larger measurements compared to the Yes Group.
