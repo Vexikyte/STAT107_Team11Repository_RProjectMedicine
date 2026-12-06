@@ -5,12 +5,13 @@ output: html_document
 
 ## Loading the Data
 
-Before looking at back pain and spinal measurements, we want to see who and what type of people are in our dataset. We will look into our age, BMI, sex, and race/ethnicity varaibles.
+Before looking at back pain and spinal measurements, we want to see who and what type of people are in our dataset. We will look into our age, BMI, sex, and race/ethnicity variables.
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 source("00_requirements.R")
 source("03_funct_EDA.R")
+source("07_funct_DemographicEDA.R")
 ```
 
 ```{r}
@@ -42,34 +43,9 @@ We have 39 missing values for our BMI variable, so in our BMI graph, we will onl
 
 Alongside investigating how the physical examinations may be associated with reported prolonged pain or stiffness, we'll be exploring confounding demographic variables that may potentially yield stronger or challenging explanations for the relationships we discover in previous observations.
 
-```{r}
-head(clean_data[c("age_years", "bmi", "sex", "race_ethnicity")])
-```
-
 As established before, the ages of the dataset range from 20-69.
 
-We'll be investigating BMI, sex and ethnicity as other explanatory variables alongside age, as well as seeing their general distributions.
-
-```{r}
-cat("Summary of Age\n")
-summary(clean_data$age_years)
-
-cat("Summary of BMI\n")
-summary(clean_data$bmi)
-
-cat("Summary of Sex\n")
-summary(clean_data$sex)
-prop.table(table(clean_data$sex)) * 100
-
-cat("Summary of Race/Ethnicity\n")
-summary(clean_data$race_ethnicity)
-prop.table(table(clean_data$race_ethnicity)) * 100
-
-sum(is.na(clean_data$age_years))
-sum(is.na(clean_data$bmi))
-sum(is.na(clean_data$sex))
-sum(is.na(clean_data$race_ethnicity))
-```
+We'll be investigating BMI, sex and ethnicity as other explanatory variables alongside age, as well as seeing their general distributions. Using the summaries we checked above:
 
 BMI has 39 missing data values, so we'll make sure to exclude them when computing visualizations.
 The average age is 43.8, and the average BMI is 29.29.
@@ -118,27 +94,141 @@ plot_category_bar(clean_data, "race_ethnicity", "Race/Ethnicity", horizontal = T
 
 The largest group in our dataset is Non-Hispanic White, with our runner-ups being Mexican American and Non-Hispanic Black participants. The groups have different sample sizes, which is useful to know before we finalize results with all our data and groups. The survey was aimed to have more data when it came to minority ethnicities, though it appears that a majority of participants were Caucasian. We'll have to consider if there may be differences between ethnicities when it comes to health, though such readings would require strong contextualization since ethnicity itself isn't a sound judgment for health. Regardless, it's important to have good ethnic coverage in surveys so it can be arguably generalized for a population, since not everyone in America is Caucasian, and claims could be made toward biased analyses. However for the research question, this is a separate matter that is different from finding association.
 
-## Summary
+## Summary of Who Is in Our Data
 
 Overall, with age being a relatively uniform distribution, the variables BMI, ethnicity and sex have significant sample differences. It's not established yet if these variables have any association with reported prolonged pain or stiffness, nor is it known if they relate to measurements. The next natural step is to bring in the arguments of the research question to see how they compare.
 
-## SOME CONTINUATION TITLE
+## Demographics and Reported Pain or Stiffness
 
-| EXTEND HERE FOR DEMOGRAPHIC EDA
+Now that we know who is in our data, we want to see if some demographic groups report prolonged pain or stiffness more than others. If they do, then comparing the Yes and No pain groups directly could be misleading, since any difference in their spinal measurements might just come from them being older, heavier, or a different sex.
 
-```{r}
+```{r add-groups}
+eda_data <- add_demographic_groups(clean_data)
+eda_data <- eda_data[!is.na(eda_data$back_pain), ]
 
+nrow(eda_data)
+table(eda_data$back_pain)
 ```
 
+We take out the 2 people who didn't answer the pain screening question, which leaves 4,999 people. About 29.7% of them (1,483) said Yes.
 
+### Age
 
+```{r pain-age, fig.width=7, fig.height=5}
+pain_rate_by_group(eda_data, "age_group")
+plot_pain_rate(eda_data, "age_group", "Age Group")
+```
 
+Reported pain goes up with age. Only 22.9% of people in their 20s said Yes, compared to around 33-34% of people in their 50s and 60s. It mostly levels off after 50.
 
+### Sex
 
+```{r pain-sex, fig.width=6, fig.height=5}
+pain_rate_by_group(eda_data, "sex")
+plot_pain_rate(eda_data, "sex", "Sex")
+```
 
+Women reported prolonged pain or stiffness a little more than men did (31.6% compared to 27.6%).
 
+### Race/Ethnicity
 
+```{r pain-race, fig.width=7, fig.height=6}
+pain_rate_by_group(eda_data, "race_ethnicity")
+plot_pain_rate(eda_data, "race_ethnicity", "Race/Ethnicity")
+```
 
+This had the biggest spread out of all four. 35.6% of Non-Hispanic White participants said Yes, while every other group was between about 22% and 27%. We can't tell from this data why that is. It could be differences in health, but it could also be differences in how people answer survey questions about pain, so we shouldn't read too much into it.
 
+### BMI
 
+```{r pain-bmi, fig.width=7, fig.height=5}
+pain_rate_by_group(eda_data, "bmi_group")
+plot_pain_rate(eda_data, "bmi_group", "BMI Group")
+```
 
+Reported pain also goes up with BMI, from 25.6% for people with a normal BMI (18.5-24.9) to 33.5% for people with a BMI of 30 or more. The Under 18.5 group shows 28.8%, but there are only 80 people in it, so that number isn't very reliable.
+
+### Are these differences bigger than chance?
+
+We use chi-square tests to check if the percent who said Yes is actually different between the groups, or if it could just be random.
+
+```{r pain-chisq}
+chisq.test(table(eda_data$age_group, eda_data$back_pain))$p.value
+chisq.test(table(eda_data$sex, eda_data$back_pain))$p.value
+chisq.test(table(eda_data$race_ethnicity, eda_data$back_pain))$p.value
+chisq.test(table(eda_data$bmi_group, eda_data$back_pain))$p.value
+```
+
+All four p-values are under 0.01, so all four demographics are related to whether someone reported prolonged pain or stiffness. This is important for the rest of our project, because it means the Yes group is older, more female, more Non-Hispanic White and has a higher BMI than the No group. Those same traits are also related to spinal mobility (which `30_DemographicAnalysis.Rmd` shows with scatterplots and regression), so we have to account for them before saying pain itself is related to spinal mobility.
+
+## Spinal Measurements by Reported Pain Within Each Demographic Group
+
+To account for this in our EDA, we compare the Yes and No pain groups inside each demographic group. That way, we're comparing people who are about the same age, the same sex, or have a similar BMI. If pain was really related to spinal mobility, we'd expect the Yes group to have lower measurements in every group.
+
+The overall difference without splitting by demographics is small to begin with:
+
+```{r overall-gap}
+round(tapply(eda_data$lumbar_flexion_cm, eda_data$back_pain, mean, na.rm = TRUE), 2)
+round(tapply(eda_data$chest_expansion_cm, eda_data$back_pain, mean, na.rm = TRUE), 2)
+```
+
+The Yes group has about 0.07 cm less lumbar flexion and 0.22 cm less chest expansion than the No group.
+
+### Within age groups
+
+```{r within-age, fig.width=9, fig.height=5}
+compare_pain_within_groups(eda_data, "age_group", "lumbar_flexion_cm")
+compare_pain_within_groups(eda_data, "age_group", "chest_expansion_cm")
+
+plot_pain_within_groups(eda_data, "age_group", "lumbar_flexion_cm",
+                        "Age Group", "Lumbar Flexion (cm)")
+plot_pain_within_groups(eda_data, "age_group", "chest_expansion_cm",
+                        "Age Group", "Chest Expansion (cm)")
+```
+
+For lumbar flexion, the Yes and No groups are within about 0.12 cm of each other in every age group, and the Yes group is actually a little higher for people in their 20s and 60s. For chest expansion, the Yes group is a little lower in every age group, but only by 0.03 to 0.24 cm.
+
+The bigger thing these plots show is how much age matters. Average chest expansion drops from about 5.2 cm for people in their 20s to about 3.9 cm for people in their 60s, which is way bigger than any gap between the pain groups. The boxes for Yes and No overlap almost completely in every age group.
+
+### Within sex
+
+```{r within-sex, fig.width=7, fig.height=5}
+compare_pain_within_groups(eda_data, "sex", "lumbar_flexion_cm")
+compare_pain_within_groups(eda_data, "sex", "chest_expansion_cm")
+
+plot_pain_within_groups(eda_data, "sex", "chest_expansion_cm",
+                        "Sex", "Chest Expansion (cm)")
+```
+
+For both men and women, the pain groups are only 0.04 to 0.11 cm apart in lumbar flexion. Chest expansion shows the same small pattern as before, with the Yes group about 0.14 cm lower for men and 0.28 cm lower for women.
+
+### Within BMI groups
+
+```{r within-bmi, fig.width=9, fig.height=5}
+compare_pain_within_groups(eda_data, "bmi_group", "lumbar_flexion_cm")
+compare_pain_within_groups(eda_data, "bmi_group", "chest_expansion_cm")
+
+plot_pain_within_groups(eda_data, "bmi_group", "lumbar_flexion_cm",
+                        "BMI Group", "Lumbar Flexion (cm)")
+plot_pain_within_groups(eda_data, "bmi_group", "chest_expansion_cm",
+                        "BMI Group", "Chest Expansion (cm)")
+```
+
+BMI has the biggest effect out of everything here. Lumbar flexion goes up from about 3.3 cm in the normal BMI group to about 4.5 cm in the 30+ group, and chest expansion goes down from about 5.6 cm to about 3.7 cm. Compared to that, the pain groups are only 0.03 to 0.22 cm apart in the groups that have enough people (we're ignoring Under 18.5 since it only has 80 people).
+
+### Within race/ethnicity groups
+
+```{r within-race}
+compare_pain_within_groups(eda_data, "race_ethnicity", "chest_expansion_cm")
+```
+
+Chest expansion follows the same pattern again. The Yes group is lower in every race/ethnicity group, by about 0.13 to 0.33 cm, except the Other or Multi-Racial group, which shows a bigger gap (0.75 cm) but also only has 63 people in the Yes group.
+
+## Overall Summary
+
+- Age, sex, race/ethnicity and BMI are all related to whether someone reported prolonged pain or stiffness. The Yes group is older, has more women, more Non-Hispanic White participants and a higher BMI.
+- Age and BMI are also strongly related to spinal mobility. Chest expansion drops by about 1.3 cm from people in their 20s to people in their 60s, and by about 1.9 cm from a normal BMI to a BMI of 30+.
+- Once we compare people inside the same demographic group, the Yes and No pain groups have almost the same lumbar flexion, and the Yes group is sometimes even higher.
+- Chest expansion is the one measurement where the Yes group is consistently a little lower in almost every group, but the gap is usually only 0.1 to 0.3 cm, which is tiny compared to the differences between age and BMI groups.
+
+So from our EDA, demographics explain a lot more of the differences in spinal mobility than reported pain does, and they also explain part of who reports pain in the first place. This supports what `30_DemographicAnalysis.Rmd` found with regression, and it's the reason our analysis files adjust for age, sex and BMI before testing anything about pain.
