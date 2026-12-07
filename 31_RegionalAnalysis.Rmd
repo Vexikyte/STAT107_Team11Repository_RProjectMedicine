@@ -151,6 +151,15 @@ region_correlations <- calculate_region_correlations(
 region_correlations
 ```
 
+```{r}
+region_analysis <- prepare_region_data(clean_data, regions)
+region_analysis <- add_region_count(region_analysis, regions)
+
+dim(region_analysis)
+lapply(region_analysis[regions], table, useNA = "ifany")
+table(region_analysis$region_count, useNA = "ifany")
+```
+
 ## Spearman Correlation: Region Count and Mobility
 
 Spearman Correlation will be utilized  for examining if the number of reported anatomical pain regions had any monotonic relationship with spinal mobility. Having a non-parametric approach can assist with evaluating whether mobility may increas oe decrease as the number of reported regions increases, without a linear relationship being required.
