@@ -71,7 +71,7 @@ Note: If some visuals appear small, zoom in. They should render their resolution
 2. Knit `11_DataCleaning.Rmd`. This installs and loads the packages, merges and cleans the four datasets, and creates `12_DataSaving.RData`.
 3. Knit the EDA files: `20_DemographicEDA.Rmd`, `21_RegionalEDA.Rmd` and `22_SymptomEDA.Rmd`. `22_SymptomEDA.Rmd` also creates `23_SymptomData.RData` and `images/symptom_overview.png`.
 4. Knit the analysis files: `30_DemographicAnalysis.Rmd`, `31_RegionalAnalysis.Rmd` and `32_SymptomAnalysis.Rmd`. `32_SymptomAnalysis.Rmd` needs `23_SymptomData.RData` from step 3.
-5. Knit `FinalReport2.Rmd` to produce `FinalReport2.pdf`. Knitting to PDF requires LaTeX. If it is not installed, run `install.packages("tinytex")` and then `tinytex::install_tinytex()` in the Console first.
+5. Knit `FinalReport.Rmd` to produce `FinalReport.pdf`. Knitting to PDF requires LaTeX. If it is not installed, run `install.packages("tinytex")` and then `tinytex::install_tinytex()` in the Console first.
 
 All files read data using relative paths, so no file paths need to be changed.
 The figures in the final report are PNGs saved in the `images` folder from the EDA markdowns.
