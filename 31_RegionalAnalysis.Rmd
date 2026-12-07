@@ -162,7 +162,7 @@ table(region_analysis$region_count, useNA = "ifany")
 
 ## Spearman Correlation: Region Count and Mobility
 
-Spearman Correlation will be utilized  for examining if the number of reported anatomical pain regions had any monotonic relationship with spinal mobility. Having a non-parametric approach can assist with evaluating whether mobility may increas oe decrease as the number of reported regions increases, without a linear relationship being required.
+Spearman Correlation will be utilized  for examining if the number of reported anatomical pain regions had any monotonic relationship with spinal mobility. Having a non-parametric approach can assist with evaluating whether mobility may increase or decrease as the number of reported regions increases, without a linear relationship being required.
 
 ```{r}
 spearman_results <- test_region_count_spearman(
@@ -173,11 +173,11 @@ spearman_results <- test_region_count_spearman(
 spearman_results
 ```
 
-From the results, it appears all the correlations were close to zero. Lumbar flexion was at -0.0098, chest expansion at -0.0321, and occiput-to-wall distance at 0.0298, in regards to rho values. None of these were statistically significant after Holm correction was implemented, providing little evidence of a monotonic relationship beween the breadth of reported pain locations and measured mobility.
+From the results, it appears all the correlations were close to zero. Lumbar flexion was at -0.0098, chest expansion at -0.0321, and occiput-to-wall distance at 0.0298, in regards to rho values. None of these were statistically significant after Holm correction was implemented, providing little evidence of a monotonic relationship between the breadth of reported pain locations and measured mobility.
 
 ## ANOVA: Mobility Across Region-Count Groups
 
-Welch ANOVA wll be utilized for determining whether mean spinal mobility measurements have differed across participants erporting varying numbers of anatmoical pain regions. This approach is highlighted specifically for finding group differences without necessitating a steadily increasing or decreasing relationship, which a trend-based test may not be able to provide for. Unequal group variances can also be accounted for by Welch's method.
+Welch ANOVA will be utilized for determining whether mean spinal mobility measurements have differed across participants reporting varying numbers of anatomical pain regions. This approach is highlighted specifically for finding group differences without necessitating a steadily increasing or decreasing relationship, which a trend-based test may not be able to provide for. Unequal group variances can also be accounted for by Welch's method.
 
 ```{r}
 anova_results <- test_region_count_anova(
@@ -197,8 +197,6 @@ Lumbar flexion and chest expansion had also yielded no significant differences, 
 There is no establishment for differences in mean mobility across region-count groups.
 
 ## Descriptive Statistics by Region Count
-
-
 
 ```{r}
 region_count_summaries <- summarize_region_count(
