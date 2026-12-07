@@ -6,17 +6,25 @@ output:
   pdf_document: default
   html_document:
     df_print: paged
+header-includes:
+  - \usepackage{float}
 ---
 
-
-
-
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
-                      fig.align = "center", fig.width = 6, fig.height = 4)
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 6,
+  fig.height = 4,
+  fig.pos = "H"
+)
+
 source("00_requirements.R")
 source("03_funct_EDA.R")
 load("12_DataSaving.RData")
+
 eda_data <- create_low_back_group(clean_data)
 ```
 

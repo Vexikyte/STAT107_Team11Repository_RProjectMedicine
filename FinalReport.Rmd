@@ -191,10 +191,10 @@ In most comparisons the 'no' group appeared to have more outliers.
 ---
 
 It's noted that most of the regional pain reports didn't consistently correspond to visibly different mobility measurements.
-A majority of the variable differences in these boxplots were mainly concentrated by the shapes and distributions of their tails, sine central tendencies were often very reproducible across plots.
-The stability of some of the smaller pain groups was debateably questionable, since their sampling sizes differed compared to larger subgroups like lower back pain.
+A majority of the variable differences in these box plots were mainly concentrated by the shapes and distributions of their tails, sine central tendencies were often very reproducible across plots.
+The stability of some of the smaller pain groups was debatably questionable, since their sampling sizes differed compared to larger subgroups like lower back pain.
 
-Overall, from these particular observations and comparisons, the boxplots do not demonstrate a clearly consistent relationship between reported anatomical pain regions and spinal mobility measurements. That's not to say there is no association, but the plots do not provide significant evidence to support an argument of the research question. Subsequent statistical analyses will be necessary to further investigate whether or not there is a significant association, since it's unclear if the location of reported pain corresponds to differences in particular physical measurements.
+Overall, from these particular observations and comparisons, the box plots do not demonstrate a clearly consistent relationship between reported anatomical pain regions and spinal mobility measurements. That's not to say there is no association, but the plots do not provide significant evidence to support an argument of the research question. Subsequent statistical analyses will be necessary to further investigate whether or not there is a significant association, since it's unclear if the location of reported pain corresponds to differences in particular physical measurements.
 
 # Demographic Variables: Baseline Checks
 
@@ -255,6 +255,10 @@ For the next steps that will be taken to further examine the differences we obse
 As of the current track of interpretation, our objective is to search for evidence that may refute the current stance that there may be no statistically significant association between spinal mobility measurements and reported prolonged pain or stiffness. Demographic variables serve as a secondary perspective to maybe provide an alternative answer.
 
 All of the proposed analysis methods we have may be adjusted depending on what discoveries are made, especially if it's significant to scrutinize pain regions alongside the broad screening groups.
+
+# Conclusions
+
+
 
 # Summary of Individual Contribution
 
