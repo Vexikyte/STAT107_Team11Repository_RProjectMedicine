@@ -49,7 +49,10 @@ To answer this, we compare people who reported prolonged low-back symptoms with 
 
 # Executive Summary
 
-[TO BE FILLED]
+- It was examined whether self reported prolonged back pain/stiffness had associated with differences in spinal mobility among NHANES participants aged 20-69 during the 2009-2010 survey cycle. The physical measurements investigated were lumbar flexion, chest expansion, and occiput-to-wall distance.
+- Three analytic branches of complementary purpose investigated reported anatomical pain locations, symptom analysis and demographic analysis. Survey-specific characteristics and participant characteristics were scrutinized to evaluate influences, and across these approaches, self-reported symptoms had generally limited and inconsistent relationships with measured spinal mobility.
+- Age and BMI within our demographic findings had clearer associations with spinal mbility than generally prolonged pain/stiffness screening responses. The models in the demographic branch explained approximately 2223% of variation in lumbar flexion and chest expansion, while adding symptom variables had provided little additional explanatory value.
+- Findings had suggested that the relationship between reported symptoms and measurable spinal mobility was more complex than antciipated. However, limitations in symptom detail, subgroup sizes and oission of survey designs restrict conclusions that are drawn. Results are treated as exploratory instead of causal.
 
 # Data
 
@@ -158,6 +161,13 @@ Overall, the comparisons provided by these visuals did not demonstrate a clear o
 
 ## 2A: Symptom Visuals
 
+Participants who said Yes to prolonged pain or stiffness were also asked to describe their symptoms, like how long their morning stiffness lasts, if their pain gets better with exercise or rest, and if it wakes them up at night. We looked at these 1,398 participants to see if the way people describe their pain lines up with their spinal measurements. We also grouped them using the Berlin criteria for inflammatory back pain from Rudwaleit et al. 2006, which counts someone as inflammatory type if they have at least 2 of these 4 things, morning stiffness over 30 minutes, pain that gets better with exercise but not rest, waking up from pain later in the night, and buttock pain that switches sides. 640 participants or about 46% met it.
+
+```{r symptom-visuals, echo=FALSE, fig.cap="Spinal mobility measurements by morning stiffness, if pain gets better with exercise, and inflammatory type back pain", fig.align="center", out.width="90%"}
+knitr::include_graphics("images/symptom_overview.png")
+```
+
+Morning stiffness is a good example of what most of the symptoms looked like. If longer stiffness meant a stiffer spine then lumbar flexion should go down as stiffness gets longer, but the group means only went from 3.68 to 3.98 cm with no order and the boxes overlap almost completely. The exercise question was the clearest difference we found. People whose pain gets better with exercise had a higher average chest expansion at 4.56 cm compared to 4.05 cm for people whose pain doesn't. The inflammatory type group looked almost the same as everyone else, with slightly lower lumbar flexion at 3.76 vs 3.90 cm but slightly higher chest expansion at 4.44 vs 4.33 cm, so the differences don't even go the same way.
 
 ## 3A: Demographic Visuals
 
@@ -181,8 +191,63 @@ Overall, these demographic visualizations suggest that demographic variables may
 
 ## 1B: Regional Analysis
 
+Because participants are allowed to report pain in multiple anatomical regions simultaneously, examining these regions independently wouldn't account for the kind of overlaps and intersectionalities between them. Utilizing MLR may allow us to estimate the association of each region, while holding the other six indicators constant.
+
+```{r mlr1, echo=FALSE, fig.cap="Multi-Linear Regression for Reported Region Frequency", fig.align="center", out.width="70%"}
+knitr::include_graphics("images/mlr1.png")
+```
+
+Overall, from the results of MLR, none of the three overall regression models were statistically significant at a 0.05 threshold. To add, the three models had explained less than 1% of the observed variation in their respective mobility measurements.
+
+It's plausible that the explanatory power of the seven anatomical indicators, when considered together within additive linear models, is quite limited.
+
+```{r assumptionplot1, echo=FALSE, fig.cap="Residual Analysis for MLR", fig.align="center", out.width="70%"}
+knitr::include_graphics("images/assumptionplot1.png")
+```
+
+[Top Left is Lumbar Flexion, Top Right is Chest Compression, Bottom is Occiput-To-Wall Distance]
+
+Regression diagnostics had demonstrated generally acceptable residual patterns around zero, though the limited combinations of binary predictors had produced vertical groups with residuals vs. fitted values. Normal Q-Q plots had revealed substantial deviations within their upper tail for all three models, indicating departures from normality. Scale-Location plots had suggested mild heteroscedasticity, and Residual vs. Leverage had discovered a number of observations that would be worth future scrutiny in terms of potential influence.
+
+Overall, the main concerns were residual distributions that weren't normal, as well as possible nonconstant variance. They don't render the regression models utilized unusuable, but they warrant potential concerns and caveats when interpreting conventional standard errors and statistical significance.
+
+```{r spear1, echo=FALSE, fig.cap="Spearman Correlation for Monotonic Relationships", fig.align="center", out.width="70%"}
+knitr::include_graphics("images/spear1.png")
+```
+
+Spearman Correlation was utilized for examining if the number of reported anatomical pain regions had any monotonic relationship with spinal mobility. Having a non-parametric approach can assist with evaluating whether mobility may increase or decrease as the number of reported regions increases, without a linear relationship being required.
+
+From the results, it appears all the correlations were close to zero. Lumbar flexion was at -0.0098, chest expansion at -0.0321, and occiput-to-wall distance at 0.0298, in regards to rho values. None of these were statistically significant after Holm correction was implemented, providing little evidence of a monotonic relationship between the breadth of reported pain locations and measured mobility.
+
+```{r anova1, echo=FALSE, fig.cap="ANOVA for Spearman", fig.align="center", out.width="70%"}
+knitr::include_graphics("images/anova1.png")
+```
+
+Welch ANOVA was utilized for determining whether mean spinal mobility measurements have differed across participants reporting varying numbers of anatomical pain regions. This approach is highlighted specifically for finding group differences without necessitating a steadily increasing or decreasing relationship, which a trend-based test may not be able to provide for. Unequal group variances can also be accounted for by Welch's method.
+
+Overall, the three measurements do not appear to have significantly significant differences once Holm correction is in place. Occiput-to-wall distance had a nominally significant result, with a p-value of 0.0292, though it failed to remain significant once the adjustment was conducted. Lumbar flexion and chest expansion had also yielded no significant differences, with both of their adjusted p-values being around 0.5952.
+
+There is no establishment for differences in mean mobility across region-count groups.
+
+---
+
+The analyses had generally reinforced what the preliminary observations had found, with little evidence of consistent associations existing among reported anatomical pain regions and spinal mobility measurements. All three MLR models had less than 1% variation explainability, though buttock pain with lumbar flexion and lower-back pain with chest expansion had nominally significant coefficients before Holm correction. Region-count correlations were also close to zero, and the ANOVA results didn't retain significance after adjustment. Upper-back and mid-back indicators had some overlap, which may suggest reported pain locations may co-occur.
+
+There were some overall limitations with the findings as well. Regression diagnostics had indicated departures from residual normality, specificaly in upper tails, and possible heteroschedasticity and influential observations. As mentioned before, this warrants concerns with interpreting conventional standard errors and significance tests. Additionally, regional indicators capture only whether participants had reported symptoms for particular locations, with no regard for intensity, frequency or underlying causes. Unequal group sizes introduce volatility and instability with some comparisons as well. The general analyses also did not incorporate the survey weights, strata or clustering that the original NHANES survey had operated with, which limits arguments that may be made for U.S. population generalization.
+
+Overall, what we current have on hand does not establish a clear or consistent relationship between reported anatomical pain regions and measured spinal mobility. Though this does not mean that the relationships do not exist. They reinforce the inconclusive patterns that had been observed in preliminary analysis, and limitations were highled for examining complex symptoms with a limited set of self-reported indicators and physical measurements.
+
 ## 2B: Symptom Analysis
 
+To check if these differences hold up, we compared a model with just age, sex and BMI to a model that also has the symptom, using the same participants in both. We ran over 20 of these tests so we used the Holm correction on the p values, so we wouldn't count results that just happened by chance. The table shows the main results.
+
+```{r symptom-analysis-table, echo=FALSE, fig.align="center", out.width="90%"}
+knitr::include_graphics("images/symptom_results_table.png")
+```
+
+The inflammatory type group had about 0.13 cm less lumbar flexion with a p value of 0.044, but it didn't hold up after the Holm correction which made it 0.178. The only result that did hold up was exercise for chest expansion with a Holm p value of 0.018, and it actually goes the opposite way from what we'd expect since people whose pain gets better with exercise had about 0.29 cm more chest expansion. This could just mean more active people have better chest mobility in general. None of the symptoms were related to occiput to wall distance either, with every p value above 0.65.
+
+Overall every symptom added less than 1% to the variation explained, while age, sex and BMI alone explained about 18 to 19% for this same group. So even when we look at symptoms in a lot more detail, how people describe their pain or stiffness doesn't really line up with their spinal measurements, which matches what we found in the demographic and regional analyses.
 
 
 ## 3B: Demographic Analysis
@@ -218,7 +283,15 @@ Overall, our analysis supports what we observed in our demographic EDA. Age and 
 
 # Conclusions
 
-[TO BE FILLED]
+Across the three branches of analysis, our findings suggest that the relationship being examined between reported back pain/stiffness and spinal mobility measurements was not as straightforward as what someone may have anticipated. Even though participants had reported prolonged pain/stiffness, reports had not consistently corresponded to distinct differences in lumbar flexion, chest expansion, or occiput-to-wall distance.
+
+Our regional analysis found little evidence of associations that were consistent between reported anatomical pain regions and spinal mobility. Similarly, symptom analysis had discovered limited explanatory value from individual symptom characteristics after accounting for demographic evidence from the survey, with improvements pertaining to exercise in pain being a notable exception for chest expansion. Demographic analysis provided a unique perspective, wit age and BMI having demonstrated associations with better clarity in regards to spinal mobility, while having symptom variable to demographic models had contributed little additional explanatory power in a relative stance. Altogether, findings had suggested demographic characteristics could potentially account for more observable variation in spinal mobility than the symptom indicators that were available within this study.
+
+There are limitations to acknowledge however, which constrain the interpretation of these results. The questionnaire had captured self reported symptoms and their regions, but had not comprehensively captured their intensity, frequency, underlying causes or functional impact with specific metrics or variables. Physical measurements had also represented only a small selection of spinal mobility characteristics. Additionally, unequal subgroup sizes and generally incomplete observations had introduced potential uncertainty within comparisons.
+
+What we considered most important, however, was that our analyses hadn't incorporated NHANES's complex survey weights, strata or clustering. Because of such a constraint, results should be interpreted as exploratory associations within the analyzed sample that was provided, instead of attempting to investigate nationally representative estimates; hence why the research question was specifically scoped at the NHANES participants rather than the U.S. population as a whole. The observational nature of our study prevents us from establishing causal relationships as well. Such claims would require further scrutiny and more data, which could perhaps exist within the domain of where the data was obtained in the first place.
+
+Overall, our findings had not established that reported back pain/stiffness and spinal mobility were unrelated. They demonstrate instead, that the relationship between these domains is not readily apparent with the given reported indicators and measurements. Further investigation incorporating better detailed symptom measures, more clinical assessments and appropriate survey-design methodology could potentially provide a stronger, more defensible understanding of how reported sympytoms correspond to measureable physical differences.
 
 # Summary of Individual Contribution
 
@@ -227,7 +300,7 @@ Overall, our analysis supports what we observed in our demographic EDA. Age and 
 - Proposed the research question and follow up implications
 - Set up README, translated from half-way to final
 - Made the final expansions on EDA from Nitesh's EDA work
-- Composed the regional EDA and analysis portion of the report, abtstract/intro/executive summary
+- Composed the regional EDA and analysis portion of the report, abstract/intro/executive summary
 - Provided interpretation directions and assumptive pointers for analysis
 - General sanitation
 

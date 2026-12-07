@@ -182,6 +182,24 @@ We save the symptom data with the inflammatory back pain signs added, so `32_Sym
 save(symptom_data, symptom_questions, file = "23_SymptomData.RData")
 ```
 
+## 6. Figure for the final report
+
+We save the main plots from this file as one image, so the final report can show them without repeating the code.
+
+```{r save-report-figure}
+png("images/symptom_overview.png", width = 1800, height = 1300, res = 150)
+par(mfrow = c(2, 2))
+plot_measure_by_symptom(symptom_data, "morning_stiffness", "lumbar_flexion_cm",
+                        "Morning Stiffness", "Lumbar Flexion (cm)")
+plot_measure_by_symptom(symptom_data, "better_with_exercise", "chest_expansion_cm",
+                        "Better With Exercise", "Chest Expansion (cm)")
+plot_measure_by_symptom(symptom_data, "ibp_group", "lumbar_flexion_cm",
+                        "Back Pain Type", "Lumbar Flexion (cm)")
+plot_measure_by_symptom(symptom_data, "ibp_group", "chest_expansion_cm",
+                        "Back Pain Type", "Chest Expansion (cm)")
+dev.off()
+```
+
 ## Summary
 
 Most of the symptom descriptions don't really separate people's spinal measurements. The boxes overlap a lot for every question, and the group means are usually within a few tenths of a centimeter of each other. The two that stand out a little are pain with rest (for lumbar flexion) and exercise (for chest expansion). Even the inflammatory-type back pain group looks really similar to everyone else, and its differences don't even go in the same direction for both measurements.
