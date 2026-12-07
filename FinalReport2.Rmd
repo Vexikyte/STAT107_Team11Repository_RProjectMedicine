@@ -1,0 +1,140 @@
+---
+title: "Back Pain and Spinal Mobility in U.S. Adults: An NHANES 2009-2010 Analysis"
+author: 'Team 11: Ethan Ballada, Muhammad Cheema, Nitesh Kanathala'
+date: "2026-11-06"
+output:
+  pdf_document: default
+  html_document:
+    df_print: paged
+---
+
+
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
+                      fig.align = "center", fig.width = 6, fig.height = 4)
+source("00_requirements.R")
+source("03_funct_EDA.R")
+load("12_DataSaving.RData")
+eda_data <- create_low_back_group(clean_data)
+```
+
+Repo Link: https://github.com/Vexikyte/STAT107_Team11Repository_RProjectMedicine.git
+
+Note: The PDF version seems to have figure issues in formatting. The HTML version abides to the figure display better.
+The solution provided in the announcement wasn't very effective. If you want to observe a cleaner version of the report, observe the HTML version of its knit.
+
+# Abstract
+
+The study will examine if reported pain regions from an NHANES survey are associated with differences in spinal mobility measurements for participants aged 20-69 during the 2009-2010 survey cycle. The dataset is a combination of questionnaire responses and physical examination data, specifically focusing on lumbar flexion, chest expansion and occiput-to-wall distance for non-subjective data. It will be investigated if subjective reports of prolonged pain or stiffness correspond to observable differences in physical mobility. Demographic considerations will also be investigated to scrutinize confounding variables.
+
+The dataset was split into two binary groups; the ‘yes’ group being those that reported 6 weeks of prolonged pain or stiffness, and the ‘no’ group being those that didn’t. For the existing data interpretations and results, there is substantial overlap in mobility measurements between those that met the criteria versus those that didn’t. Individual regions of pain or stiffness were investigated, but the comparisons had limited evidence of separation. There were however some variations noted within chest expansion and occiput-to-wall measurement distribution. Demographic comparisons have also revealed potentially significant differences in age, BMI and race/ethnicity that may exist as explanatory confounding variables for what we learn, with sex being relatively equal in quantity.
+
+# Introduction
+
+Back pain is one of the most common health problems among adults, and in some cases it can be linked to conditions that make the spine stiffer over time. Doctors often measure how well the spine moves to help find these conditions, but it is not always clear whether people who report back pain actually measure differently from people who do not. Our project asks: **Is reported back pain associated with differences in spinal mobility measurements among NHANES participants aged 20 to 69?**
+
+To answer this, we compare people who reported prolonged low-back symptoms with people who did not, using three spinal measurements from a physical exam: lumbar flexion, chest expansion and occiput-to-wall distance. Because age, sex and height also affect how the spine moves, we include them so the comparison between groups is fair. This analysis could help doctors and researchers understand whether self-reported back pain lines up with measurable changes in the spine, which matters for how back pain is screened. Our goal is to test whether the groups differ, and to see how much of any difference remains after accounting for age, sex and body size.
+
+# Executive Summary
+
+- Of 4999 participants from the dataset, 19.48% of the dataset; or 974 participants, had reported prolonged pain or stiffness with regions of their backs, necks or hips.
+- 1481 participants in the dataset had valid responses to regional pain inquiries, and among them, it was discovered that 65.8% of them reported lower-back pain for their most frequent region of pain or stiffness. This was followed by neck pain at 35.7%, and buttocks pain at 30%. It’s noted that participants were permitted to select all regions that applied, for such symptoms are not exclusive to one area.
+- Substantial overlap was discovered during initial comparisons for the physical examination measurements. Comparing the regions themselves had also provided limited visual evidence of consistent differences in mobility in correspondence to their respective pain regions.
+- The participants that met the criteria for the pain or stiffness screening had on average, higher age and BMI. These will warrant future exploratory analysis.
+
+Much of the results are preliminary, and as such, may be adjusted or revised in the future if evidence argues against existing interpretations.
+
+# Data
+
+## What is the National Health and Nutrition Examination Survey, and why is the data credible for our research topic?
+
+The datasets featured in the study were obtained via the National Health and Nutrition Examination Survey (NHANES), with the collection of the data being conducted by the CDC's National Center for Health Statistics. Data collection within NHANES is aimed to study a wide variety of health and medicinal topics across the U.S., not just the project's study of arthritis. The survey and examinations cover the arthritis survey cycle from 2009 to 2010, with examinees being adults ranging from age 20 to 69, with the data aimed to examine and study the health and nutritional status of the civilian, noninstitutionalized U.S. population. NHANES has been recognized for conducting continuous health surveys since 1999 with 2-year cycles, using a stratified multistage probability sampling approach to obtain a wide diversity of data. Demographic groups such as ethnic populations, age brackets and income differences were featured to have sufficiently large samples for diverse subgroups, using sampling weights to have subgroups statistically accountable for how they may represent the population, since some groups are deliberately over-sampled to emphasize specific health characteristics. Overall, the organization and methodologies used for the data should allow sufficient research for the topic, since it provides a standardized and diverse source with surveys heavily considerate of representation and subgroup analysis.
+
+## Datasets
+
+We used four datasets from the NHANES 2009-2010 cycle for this project, derived from the following URLs:
+
+[ARQ_F](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/ARQ_F.htm)
+- **ARQ_F:** The arthritis questionnaire, which has 5,106 participants
+
+[ARX_f](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/ARX_F.htm)
+- **ARX_F:** The arthritis body exam, which measures spinal mobility for 5,001 participants
+
+[DEMO_F](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/DEMO_F.htm)
+- **DEMO_F:** Demographic info like age, sex, race/ethnicity, pregnancy status and survey weights
+
+[BMX_F](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BMX_F.htm)
+- **BMX_F:** Body measurements like height, weight and BMI
+
+All four datasets share the `SEQN` column, so we used it to join them together. Having both the questionnaire and the exam lets us compare what people said about their back pain with how their spine actually measured. We added the demographic and body measurement data later because things like age, sex and height naturally affect spinal mobility, so we need them to make fair comparisons between people.
+
+## Data Cleaning
+
+First, we merged the questionnaire and exam datasets using an inner join, so we only kept people who were in both. This left us with 5,001 participants, and 105 people were dropped because they took the questionnaire but didn't have exam data. All 5,001 of them were also in the demographic and body measurement datasets, so we didn't lose anyone when we added those. We also checked that every ID was unique.
+
+After merging, we cleaned the data in a few steps:
+
+- **Refused and "Don't know" answers:** NHANES codes these as 7 and 9, which could get mistaken for real answers. We changed them to missing values in the survey questions, which affected between 2 and 13 answers per question.
+- **Skipped questions:** A lot of the blank values aren't actually missing data. People who said they didn't have chronic back pain were never asked the follow-up symptom questions. We also found 85 people who did report back pain but only marked their hip or rib cage, so the survey skipped them past those questions too. We made a variable called `symptoms_asked` to keep track of who actually got asked.
+- **Incomplete exams:** 4,566 people finished the full spinal exam, 385 finished part of it and 50 didn't finish it. We kept the partial exams since the measurements they did get are still usable.
+- **Removing variables:** We took out the comment columns and the xiphoid notch distance, since they describe how a measurement was taken and not the measurement itself.
+- **Making it readable:** We renamed the variables so they make sense (for example, `ARDDINEX` became `chest_expansion_cm`) and turned the number codes into labeled categories.
+
+At the end, we checked that we didn't lose any participants or real answers, and that chest expansion matched the inhale minus exhale measurement for everyone. A few chest expansion values were really high (up to 18.5 cm), but we kept them because we couldn't prove they were mistakes. 68 participants were pregnant during the exam, so we kept track of that in case it matters for the analysis. Height was missing for 33 people and BMI was missing for 39.
+
+Reviews will be conducted later on to ensure data cleaning meets the standards of the work's insights, since adjustments or changes in perception can happen that may make some judgments more desirable.
+
+## Variables, Observations and Data Substantiality
+
+After data cleaning was completed, 5,001 observations remained with 37 variables. There were originally 201 variables, but 164 columns were removed due to having little association with the research question we aimed to answer, or were better represented by proxy within other variables.
+
+Apart from our renamed `id` variable to keep track of individual participants, most of our variables can be grouped into categories. On the surface, we have demographic variables for age, sex, ethnicity, height, weight, BMI, and with particular interest, pregnancy. From the questionnaire, participants reported which musculoskeletal sites they had back pain around, from areas like the neck down to the buttocks, as well as various regions of their backs. Data for specific symptoms and conditions were also provided, such as when patients felt pain, if they felt more pain or relief during or after particular events or activities, if they had specific additional conditions like Crohn's disease, and more. Physical examination data pertained to specific centimeter measurements like inhaling, exhaling, chest expansion and lumbar flexion.
+
+It is important to note that not all patients had responses or data for some of these particular questions or examinations. Some patients didn't answer follow-up symptom questions from prior questions, and physical examinations are not always wholly complete. It will be important to account for which variables may poorly represent the sample size on their own, and to ensure subgroups are accounted for to preserve accurate analysis.
+
+# Visualization
+
+## Regional Analysis
+
+## Symptom Analysis
+
+## Demographic Analysis
+
+# Analysis
+
+## Regional Analysis
+
+## Symptom Analysis
+
+## Demographic Analysis
+
+# Conclusions
+
+[TO BE FILLED]
+
+# Summary of Individual Contribution
+
+| Ethan Ballada is 'vexikyte'
+- Created the Repo, found and researched the datasets
+- Proposed the research question and follow up implications
+- Set up README, made final adjustments
+- Made the final expansions on EDA from Nitesh's EDA work
+- Composed the final report except for Data Cleaning
+- Overviewed for general errors and fixes globally
+- General sanitation
+
+| Muhammad Cheema is 'mcheema2003'
+- Performed a majority of data cleaning
+- Composed the Data Cleaning portion of the final paper
+- Overviewed files and markdowns for formatting, discrepancies and run tests.
+- Composed most of README.md
+
+| Nitesh Kanathala is 'knit715'
+- Performed the initial stepping stones for EDA, discovered precedents and issues to account for in the first draft
+- Composed functions to use for EDA, substituted existing code blocks to instead favor function use
+- Prepared demographic EDA for analysis
+
+
+
