@@ -113,6 +113,8 @@ Overall, we understand from these examinations that observing the single-region 
 
 We'll consider regional analysis onward with both specific anatomical regions and frequency of anatomical regions in mind.
 
+---
+
 ```{r plot1, echo=FALSE, fig.cap="Survey-Wise Spinal Mobility Measurements", fig.align="center", out.width="70%"}
 knitr::include_graphics("images/plot1.png")
 ```
@@ -123,7 +125,7 @@ The 'yes' group is the subgroup of participants that met the prolonged reported 
 
 The box plots compare the 'yes' and 'no' groups for all three measurements: lumbar flexion, chest expansion, and occiput-to-wall. All units are in centimeters. Our initial hypothesis for the data provided was that the groups would differ to some degree of significance, with the 'yes' group being spread away from an ideal measurement on average, while the 'no' group being spread towards ideal measurements.
 
----
+[===========]
 
 When it comes to the physical examinations, in terms of pain and stiffness:
 
@@ -136,49 +138,21 @@ When it comes to the physical examinations, in terms of pain and stiffness:
 | Occiput-to-wall is the distance between the back of the head and the wall when standing upright. Lower measurements are generally better.
 - The observations were particularly right skewed, with the median and IQRs being 0 in both plots. Their plots are vastly defined by the extremes beyond their respective plots, with the 'no' group having a further spread of extremes
 
+---
+
 ```{r plot5, echo=FALSE, fig.cap="Spinal Mobility Measurements for Single-Region Participants", fig.align="center", out.width="70%"}
 knitr::include_graphics("images/plot5.png")
 ```
 
-The following 21 plots are 3 groups of 7 box plots.
-Each of the box plots for each group cover the seven survey regions a participant could select for where they experienced pain or stiffness.
-The participants featured in these box plots are the ones that had only selected one region for where they experienced pain or stiffness.
-The objective here is to see if differences among these box plots, in comparison to the original measurement box plots, could support or challenge the idea of association between physical measurements and reported prolonged negative symptoms.
+The following 21 boxplots, which are 3 groups of 7, compare spinal mobility measurements between participants that reported pain/stiffness in only one of seven anatomical region. With the subset, we examine whether regional comparisons may reveal patterns that are less apparent from broader screening visualizations and groups.
 
----
+Lumber Flexion: Medians were generally similar across regions, with "Yes" groups having slightly higher medians in tendency. Buttocks and rib-cage comparisons had some spread differences, with several groups having different upper-tail extremes. however, overall distributions were similar to original observations from the first overall box plot.
 
-Among the plots, the median in the 'yes' groups were higher in every region except for buttocks, since there, the medians were relatively equal.
-The IQRs are all quite similar, but buttocks does have a noticeable IQR shift towards higher measurements within the 'no' group.
-Rib cage also has a larger IQR in the 'no' group.
-The 'no' group was also the side that tended to have more extremes towards higher values.
-The lower back in particular was an exception, since its 'yes' group had more high-side extreme than its no group. This is also the most common reported region of pain or stiffness.
+Chest Expansion: Regional comparisons demonstrated somewhat greater variation. Median values were slightly higher for the "Yes" group for the neck, upper/mid/lower back, but were equal or lower for remaining regions. Differences in spread and extreme values were apparent, though no consistent regional pattern emerged.
 
-Overall, while lumber flexion appeared to be consistent among the anatomical regions, the lower back comparison had a separate extreme pattern compared to the other back regions. Compared to the original lumber flexion plot however, there is very little difference in distribution.
+Occiput-To-Wall Distance: All seven comparisons yielded strong right-skews, with most observations concentrated at and near zero. Differences were primarily visible in upper tails, varying considerably across regions. With smaller groups, specifically rib-cage, results were more unstable due to their limited sample sizes; as addressed before.
 
----
-
-For chest expansion, the IQRs and whisker ranges were generally similar.
-The 'Yes' group median was slightly higher for a few plots, such as neck, upper back, mid back and lower back.
-The 'Yes' group medians was also equal or lower with the buttocks, hip and rib cage regions.
-Whisker differences existed with lower back, buttocks, hip and rib cage, with shorter ranges in their 'Yes' groups.
-Extreme distributions had very considerably variation between groups.
-
-Overall, chest expansion had shown a more noticeable regional variation than lumbar flexion, which also paralleled the original observations. The lower-back, buttocks, hip and rib-cage comparisons had a lower average expansion in their 'Yes' groups, but other than that, this alone couldn't establish association for measurements and reported symptoms.
-
----
-
-For occiput-to-wall distance, like the original box plot, all seven comparisons were very strongly right skewed due to 0-valued statistics.
-The plots are largely defined by their extreme spreads and distributions, and they vary significantly across anatomical regions.
-Rib in particular has significantly less 'Yes' group extremes, which could have been a reflection of its sample size.
-In most comparisons the 'no' group appeared to have more extremes.
-
----
-
-It's noted that most of the regional pain reports didn't consistently correspond to visibly different mobility measurements.
-A majority of the variable differences in these box plots were mainly concentrated by the shapes and distributions of their tails, since central tendencies were often very reproducible across plots.
-The stability of some of the smaller pain groups was questionable, since their sampling sizes differed compared to larger subgroups like lower back pain.
-
-Overall, from these particular observations and comparisons, the box plots do not demonstrate a clearly consistent relationship between reported anatomical pain regions and spinal mobility measurements. That's not to say there is no association, but the plots do not provide significant evidence to support an argument of the research question. Subsequent statistical analyses will be necessary to further investigate whether or not there is a significant association, since it's unclear if the location of reported pain corresponds to differences in particular physical measurements. Later analysis attempts may reinforce or challenge these findings, though we may enter analysis under the idea that we may expect inconclusive or weak correlative results.
+Overall, the comparisons provided by these visuals did not demonstrate a clear or consistent relationship between anatomical locations of reported symptoms and spinal mobility measurements. Most of the found differences were distributively concentrated instead of being central tendencies, and smaller regional groups introduced more uncertainty. The observations neither establish or eliminate the possibility of association, but subsequent statistical analyses will be necessary to investigate if these differences are statistically supported.
 
 ## 2A: Symptom Visuals
 
@@ -201,22 +175,26 @@ Overall, from these particular observations and comparisons, the box plots do no
 | Ethan Ballada is 'vexikyte'
 - Created the Repo, found and researched the datasets
 - Proposed the research question and follow up implications
-- Set up README, made final adjustments
+- Set up README, translated from half-way to final
 - Made the final expansions on EDA from Nitesh's EDA work
-- Composed the final report except for Data Cleaning
-- Overviewed for general errors and fixes globally
+- Composed the regional EDA and analysis portion of the report, abtstract/intro/executive summary
+- Provided interpretation directions and assumptive pointers for analysis
 - General sanitation
 
 | Muhammad Cheema is 'mcheema2003'
 - Performed a majority of data cleaning
-- Composed the Data Cleaning portion of the final paper
 - Overviewed files and markdowns for formatting, discrepancies and run tests.
+- Completed the Symptom EDA and Analysis branch of the project
+- Performed some extended demographic EDA
+- Explained symptom analysis in the report, as well as data cleaning
 - Composed most of README.md
 
 | Nitesh Kanathala is 'knit715'
-- Performed the initial stepping stones for EDA, discovered precedents and issues to account for in the first draft
-- Composed functions to use for EDA, substituted existing code blocks to instead favor function use
-- Prepared demographic EDA for analysis
+- Performed the initial stepping stones for demographic EDA, discovered precedents and issues to account for in the first draft
+- Completed the demographic analysis for one of the project's branches
+- Composed functions to use for regional preliminary analysis, substituted existing code blocks to instead favor function use
+- Prepared initial demographic EDA for analysis
+- Explained demographic analysis in the report
 
 
 

@@ -33,6 +33,7 @@ This GitHub repo is for Team 11's STAT107 R project. Team members are Ethan Ball
 | `04_funct_DemographicAnalysis.R` | Functions for demographic plots, regression comparisons, cross-validation, and sensitivity checks |
 | `05_funct_SymptomAnalysis.R` | Functions for the symptom description analysis, like the inflammatory back pain signs, symptom plots, and regression tests |
 | `06_funct_RegionalAnalysis.R` | Functions for the reported regional analysis, with diagostic and reference functions |
+| `07_funct_DemographicEDA.R` | Functions for assisting with demographic EDA (Some extensions were done later, so it's #7.) |
 
 | CLEANING
 | `11_DataCleaning.Rmd` | Merges and cleans the data, then creates `12_DataSaving.RData` |
@@ -62,6 +63,7 @@ This GitHub repo is for Team 11's STAT107 R project. Team members are Ethan Ball
 | FINAL REPORT
 | `FinalReport.Rmd` | The written project report, using the cleaned data and EDA functions to create its tables and figures |
 | `FinalReport.pdf` | Knitted PDF of the final report |
+Note: If some visuals appear small, zoom in. They should render their resolution.
 
 ## How to Reproduce
 
@@ -71,7 +73,3 @@ This GitHub repo is for Team 11's STAT107 R project. Team members are Ethan Ball
 4. Knit `30_DemographicAnalysis.Rmd` to reproduce the demographic model comparisons, validation, and follow-up analyses.
 5. Knit `21_SymptomAnalysis.Rmd` to reproduce the symptom description EDA and analysis.
 6. Knit `FinalReport.Rmd` to produce `FinalReport.pdf`. Knitting to PDF requires LaTeX. If it is not installed, run `install.packages("tinytex")` and then `tinytex::install_tinytex()` in the Console first.
-
-All files read data using relative paths, so no file paths need to be changed.
-For pictures and figures, all are generated within the DataVisualization markdown.
-The figures were saved by PNGs.
