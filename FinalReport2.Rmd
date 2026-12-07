@@ -39,12 +39,7 @@ To answer this, we compare people who reported prolonged low-back symptoms with 
 
 # Executive Summary
 
-- Of 4999 participants from the dataset, 19.48% of the dataset; or 974 participants, had reported prolonged pain or stiffness with regions of their backs, necks or hips.
-- 1481 participants in the dataset had valid responses to regional pain inquiries, and among them, it was discovered that 65.8% of them reported lower-back pain for their most frequent region of pain or stiffness. This was followed by neck pain at 35.7%, and buttocks pain at 30%. It’s noted that participants were permitted to select all regions that applied, for such symptoms are not exclusive to one area.
-- Substantial overlap was discovered during initial comparisons for the physical examination measurements. Comparing the regions themselves had also provided limited visual evidence of consistent differences in mobility in correspondence to their respective pain regions.
-- The participants that met the criteria for the pain or stiffness screening had on average, higher age and BMI. These will warrant future exploratory analysis.
-
-Much of the results are preliminary, and as such, may be adjusted or revised in the future if evidence argues against existing interpretations.
+[TO BE FILLED]
 
 # Data
 
@@ -90,25 +85,104 @@ Reviews will be conducted later on to ensure data cleaning meets the standards o
 
 After data cleaning was completed, 5,001 observations remained with 37 variables. There were originally 201 variables, but 164 columns were removed due to having little association with the research question we aimed to answer, or were better represented by proxy within other variables.
 
-Apart from our renamed `id` variable to keep track of individual participants, most of our variables can be grouped into categories. On the surface, we have demographic variables for age, sex, ethnicity, height, weight, BMI, and with particular interest, pregnancy. From the questionnaire, participants reported which musculoskeletal sites they had back pain around, from areas like the neck down to the buttocks, as well as various regions of their backs. Data for specific symptoms and conditions were also provided, such as when patients felt pain, if they felt more pain or relief during or after particular events or activities, if they had specific additional conditions like Crohn's disease, and more. Physical examination data pertained to specific centimeter measurements like inhaling, exhaling, chest expansion and lumbar flexion.
+Apart from our renamed `id` variable to keep track of individual participants, most of our variables can be grouped into categories. On the surface, we have demographic variables for age, sex, ethnicity, height, weight, BMI, and pregnancy. From the questionnaire, participants reported which musculoskeletal sites they had back pain around, from areas like the neck down to the buttocks, as well as various regions of their backs. Data for specific symptoms and conditions were also provided, such as when patients felt pain, if they felt more pain or relief during or after particular events or activities, if they had specific additional conditions like Crohn's disease, and more. Physical examination data pertained to specific centimeter measurements like inhaling, exhaling, chest expansion and lumbar flexion.
 
 It is important to note that not all patients had responses or data for some of these particular questions or examinations. Some patients didn't answer follow-up symptom questions from prior questions, and physical examinations are not always wholly complete. It will be important to account for which variables may poorly represent the sample size on their own, and to ensure subgroups are accounted for to preserve accurate analysis.
 
-# Visualization
+# Visualizations
 
-## Regional Analysis
+## 1A: Regional Visuals
 
-## Symptom Analysis
+To investigate the broad reported data of the survey in regards to spinal mobility measurements, we directly compared specific anatomical regions and frequencies of reported regions to measurements to see if preliminary analysis provided surface evidence of strong association.
 
-## Demographic Analysis
+```{r plot234, echo=FALSE, fig.cap="Distributions for Number of Reported Pain Regions, Frequency of Anatomical Regions, and Frequency of Reported Pain Regions", fig.align="center", out.width="70%"}
+knitr::include_graphics("images/plot234.png")
+```
+
+When it came to the specific frequencies of anatomical regions, lower back was reported to be most common, followed by neck and buttocks. Most participants had reported only a single region of their body for six-week long prolonged back pain, with higher frequencies being increasingly more uncommon. Among the participants only reporting one region, it closely echoes the first bar plot in terms of specific anatomical regions, with lower back, neck and buttocks being most common. Some variation does exist for lower frequency regions however.
+
+Overall, we understand from these examinations that observing the single-region subgroup of participants may provide substantial data for finding associations, with subsequent lower-frequency values potentially having more volatility and instability with future analysis checks and metrics due to the scarcity of data.
+
+We'll consider regional analysis onward with both specific anatomical regions and frequency of anatomical regions in mind.
+
+```{r plot1, echo=FALSE, fig.cap="Survey-Wise Spinal Mobility Measurements", fig.align="center", out.width="70%"}
+knitr::include_graphics("images/plot1.png")
+```
+
+The three measurements that the survey has for spinal mobility measurements are lumbar flexion, chest expansion, and occiput-to-wall distance. For the data in particular here, the survey did require both subgroups to be measured for these values; those with and without six weeks of reported prolonged back pain or stiffness.
+
+The 'yes' group is the subgroup of participants that met the prolonged reported pain/stiffness threshold. The 'no' group is the subgroup of participants that did not meet said threshold.
+
+The box plots compare the 'yes' and 'no' groups for all three measurements: lumbar flexion, chest expansion, and occiput-to-wall. All units are in centimeters. Our initial hypothesis for the data provided was that the groups would differ to some degree of significance, with the 'yes' group being spread away from an ideal measurement on average, while the 'no' group being spread towards ideal measurements.
+
+---
+
+When it comes to the physical examinations, in terms of pain and stiffness:
+
+| Lumbar flexion is measuring the increase in distance between two lower-back marks when bending forward. Higher lumbar flexion is generally better.
+- In the box plot, the two distributions and spreads were very similar, appearing to have nearly identical IQRs, medians and whisker ranges. What differs is the amount and range of the extremes in the 'no' group, with more participants on average having higher lumbar flexion.
+
+| Chest expansion is the difference between chest circumference at full inspiration and expiration when breathing. Higher chest expansion is generally better.
+- In the box plot, the distributions, IQRs and medians do differ slightly. The 'no' group's median is slightly higher, as well as thE IQR being more right-pushed and wider, with a further right whisker and further extremes to the right. Similar to lumbar flexion, but with a more noticeable difference, the 'no' group's participants tended to have greater chest expansion measurements.
+
+| Occiput-to-wall is the distance between the back of the head and the wall when standing upright. Lower measurements are generally better.
+- The observations were particularly right skewed, with the median and IQRs being 0 in both plots. Their plots are vastly defined by the extremes beyond their respective plots, with the 'no' group having a further spread of extremes
+
+```{r plot5, echo=FALSE, fig.cap="Spinal Mobility Measurements for Single-Region Participants", fig.align="center", out.width="70%"}
+knitr::include_graphics("images/plot5.png")
+```
+
+The following 21 plots are 3 groups of 7 box plots.
+Each of the box plots for each group cover the seven survey regions a participant could select for where they experienced pain or stiffness.
+The participants featured in these box plots are the ones that had only selected one region for where they experienced pain or stiffness.
+The objective here is to see if differences among these box plots, in comparison to the original measurement box plots, could support or challenge the idea of association between physical measurements and reported prolonged negative symptoms.
+
+---
+
+Among the plots, the median in the 'yes' groups were higher in every region except for buttocks, since there, the medians were relatively equal.
+The IQRs are all quite similar, but buttocks does have a noticeable IQR shift towards higher measurements within the 'no' group.
+Rib cage also has a larger IQR in the 'no' group.
+The 'no' group was also the side that tended to have more extremes towards higher values.
+The lower back in particular was an exception, since its 'yes' group had more high-side extreme than its no group. This is also the most common reported region of pain or stiffness.
+
+Overall, while lumber flexion appeared to be consistent among the anatomical regions, the lower back comparison had a separate extreme pattern compared to the other back regions. Compared to the original lumber flexion plot however, there is very little difference in distribution.
+
+---
+
+For chest expansion, the IQRs and whisker ranges were generally similar.
+The 'Yes' group median was slightly higher for a few plots, such as neck, upper back, mid back and lower back.
+The 'Yes' group medians was also equal or lower with the buttocks, hip and rib cage regions.
+Whisker differences existed with lower back, buttocks, hip and rib cage, with shorter ranges in their 'Yes' groups.
+Extreme distributions had very considerably variation between groups.
+
+Overall, chest expansion had shown a more noticeable regional variation than lumbar flexion, which also paralleled the original observations. The lower-back, buttocks, hip and rib-cage comparisons had a lower average expansion in their 'Yes' groups, but other than that, this alone couldn't establish association for measurements and reported symptoms.
+
+---
+
+For occiput-to-wall distance, like the original box plot, all seven comparisons were very strongly right skewed due to 0-valued statistics.
+The plots are largely defined by their extreme spreads and distributions, and they vary significantly across anatomical regions.
+Rib in particular has significantly less 'Yes' group extremes, which could have been a reflection of its sample size.
+In most comparisons the 'no' group appeared to have more extremes.
+
+---
+
+It's noted that most of the regional pain reports didn't consistently correspond to visibly different mobility measurements.
+A majority of the variable differences in these box plots were mainly concentrated by the shapes and distributions of their tails, since central tendencies were often very reproducible across plots.
+The stability of some of the smaller pain groups was questionable, since their sampling sizes differed compared to larger subgroups like lower back pain.
+
+Overall, from these particular observations and comparisons, the box plots do not demonstrate a clearly consistent relationship between reported anatomical pain regions and spinal mobility measurements. That's not to say there is no association, but the plots do not provide significant evidence to support an argument of the research question. Subsequent statistical analyses will be necessary to further investigate whether or not there is a significant association, since it's unclear if the location of reported pain corresponds to differences in particular physical measurements. Later analysis attempts may reinforce or challenge these findings, though we may enter analysis under the idea that we may expect inconclusive or weak correlative results.
+
+## 2A: Symptom Visuals
+
+## 3A: Demographic Visuals
 
 # Analysis
 
-## Regional Analysis
+## 1B: Regional Analysis
 
-## Symptom Analysis
+## 2B: Symptom Analysis
 
-## Demographic Analysis
+## 3B: Demographic Analysis
 
 # Conclusions
 
