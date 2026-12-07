@@ -49,7 +49,10 @@ To answer this, we compare people who reported prolonged low-back symptoms with 
 
 # Executive Summary
 
-[TO BE FILLED]
+- It was examined whether self reported prolonged back pain/stiffness had associated with differences in spinal mobility among NHANES participants aged 20-69 during the 2009-2010 survey cycle. The physical measurements investigated were lumbar flexion, chest expansion, and occiput-to-wall distance.
+- Three analytic branches of complementary purpose investigated reported anatomical pain locations, symptom analysis and demographic analysis. Survey-specific characteristics and participant characteristics were scrutinized to evaluate influences, and across these approaches, self-reported symptoms had generally limited and inconsistent relationships with measured spinal mobility.
+- Age and BMI within our demographic findings had clearer associations with spinal mbility than generally prolonged pain/stiffness screening responses. The models in the demographic branch explained approximately 2223% of variation in lumbar flexion and chest expansion, while adding symptom variables had provided little additional explanatory value.
+- Findings had suggested that the relationship between reported symptoms and measurable spinal mobility was more complex than antciipated. However, limitations in symptom detail, subgroup sizes and oission of survey designs restrict conclusions that are drawn. Results are treated as exploratory instead of causal.
 
 # Data
 
@@ -268,7 +271,15 @@ Overall, our analysis supports what we observed in our demographic EDA. Age and 
 
 # Conclusions
 
-[TO BE FILLED]
+Across the three branches of analysis, our findings suggest that the relationship being examined between reported back pain/stiffness and spinal mobility measurements was not as straightforward as what someone may have anticipated. Even though participants had reported prolonged pain/stiffness, reports had not consistently corresponded to distinct differences in lumbar flexion, chest expansion, or occiput-to-wall distance.
+
+Our regional analysis found little evidence of associations that were consistent between reported anatomical pain regions and spinal mobility. Similarly, symptom analysis had discovered limited explanatory value from individual symptom characteristics after accounting for demographic evidence from the survey, with improvements pertaining to exercise in pain being a notable exception for chest expansion. Demographic analysis provided a unique perspective, wit age and BMI having demonstrated associations with better clarity in regards to spinal mobility, while having symptom variable to demographic models had contributed little additional explanatory power in a relative stance. Altogether, findings had suggested demographic characteristics could potentially account for more observable variation in spinal mobility than the symptom indicators that were available within this study.
+
+There are limitations to acknowledge however, which constrain the interpretation of these results. The questionnaire had captured self reported symptoms and their regions, but had not comprehensively captured their intensity, frequency, underlying causes or functional impact with specific metrics or variables. Physical measurements had also represented only a small selection of spinal mobility characteristics. Additionally, unequal subgroup sizes and generally incomplete observations had introduced potential uncertainty within comparisons.
+
+What we considered most important, however, was that our analyses hadn't incorporated NHANES's complex survey weights, strata or clustering. Because of such a constraint, results should be interpreted as exploratory associations within the analyzed sample that was provided, instead of attempting to investigate nationally representative estimates; hence why the research question was specifically scoped at the NHANES participants rather than the U.S. population as a whole. The observational nature of our study prevents us from establishing causal relationships as well. Such claims would require further scrutiny and more data, which could perhaps exist within the domain of where the data was obtained in the first place.
+
+Overall, our findings had not established that reported back pain/stiffness and spinal mobility were unrelated. They demonstrate instead, that the relationship between these domains is not readily apparent with the given reported indicators and measurements. Further investigation incorporating better detailed symptom measures, more clinical assessments and appropriate survey-design methodology could potentially provide a stronger, more defensible understanding of how reported sympytoms correspond to measureable physical differences.
 
 # Summary of Individual Contribution
 
