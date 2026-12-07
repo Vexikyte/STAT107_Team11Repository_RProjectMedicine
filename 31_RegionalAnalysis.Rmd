@@ -21,7 +21,7 @@ source("06_funct_RegionalAnalysis.R")
 
 The following section will be dedicated to applying statistical tools to examine the physical regions and anatomical portions of regions that participants reported having pain or stiffness. Such information will be considered, alongside assumptions necessary to apply such tools, to examine potential associations between reported regions of pain or stiffness, and the spinal mobility measurements of the participants.
 
-As already recognized through EDA, stratifying and examining regions on a singular and multi-regional level did not bring forth majorly conclusive evidence that reinforced or challenged the research question. Association is something that likely exists to some degree, but the given data was largely inconclusive towards any arguments of major association. As such, the following tools will be utilized in conjunction to analyze the dataset.
+As already recognized through EDA, stratifying and examining regions on a singular and multi-regional level did not bring forth majorly conclusive evidence that reinforced or challenged the research question. Association is generally plausible, but the given data was largely inconclusive towards any arguments of major association, with considerations for presence and uncertainty. As such, the following tools will be utilized in conjunction to analyze the dataset.
 
 | Multi-Linear Regression
 
@@ -116,9 +116,31 @@ regional_results <- extract_region_results(
 regional_results
 ```
 
+A few coefficients are nominally significant prior multiple-comparison corrections.
+
+For instance; lumbar flexion for the buttocks was 0.0108 in p-value, before translating to 0.227 once adjusted.
+
+Chest expansion for the lower back was also at 0.0231 p-value, prior to being adjusted to 0.4629.
+
+Though once the Holm collection was put into place, neither values remained statistically significant. Overall, there doesn't seem to be a consistent pattern of regional differences amongst the coefficients, nor for the prior-significant coefficients, or the remaining ones.
+
+The coefficients are also relatively small when in absolute terms, though this doesn't mean they're clinically insignificant based on magnitude. They don't have an established threshold for clinical significance.
+
 ```{r}
 plot_region_diagnostics(region_models)
 ```
+
+To assess if our assumptions for multiple linear regression are reasonable, we'll examine a few diagostic plots.
+
+Because of the existence of binary indicators with predictors, the vertical columns in residuals vs fitted are expected to some extent. With different combinations of the seven binary predictors, there is a limited set of fitted values. Overall though, residuals are generally distributed around zero, and there may be some unevenness in their spread, but we are not observing any major curved pattern.
+
+Our models for Normal Q-Q compare the distribution of standardized residuals against what is expected under normal distributions. Lumbar flexion and chest expansion have substantial deviation in their upper tails, with the largest positive residuals departing noticeably from the reference line. The lower tail also seems to be closer to the reference line than the upper tail. Occiput-to-wall measurements are quite volatile after around 1.5, though it's also positively aimed. We have unusually large positive residuals, which is a significant departure from normality.
+
+Scale-Location observes if residual variance had remained approximately constant across fitted values. The trend lines for all three are relatively shallow, but they rise somewhat, and our vertical spread varies across fitted values. Residual variability has some indication for increasing across portions of the fitted range, but overall, there could be mild heteroscedasticity. It's not too conclusive from the plot alone.
+
+Residuals vs Leverage identifies observations that could have disproportionate influence on the fitted model. Most of the observations have relatively low leverage, with smaller groups of observations with higher leverage around 0.02. Some observations also seem to have relatively large standardized residuals. They could be worth inspecting, but these plots alone don't establish if any of these observations are influential.
+
+Overall, among the diagnostics, our main overall concern is the departure from normality that was observed in the upper residual tails, as well as potential heteroscedasticity. The regression models weren't unusable, but these should be considered heavily when creating interpretations from the MLR.
 
 ```{r}
 region_correlations <- calculate_region_correlations(
@@ -128,15 +150,10 @@ region_correlations <- calculate_region_correlations(
 
 region_correlations
 ```
-```{r}
-create_region_count(clean_data)
-
-region_analysis <- add_region_count(region_analysis, regions)
-
-table(region_analysis$region_count, useNA = "ifany")
-```
 
 ## Spearman Correlation: Region Count and Mobility
+
+Spearman Correlation will be utilized  for examining if the number of reported anatomical pain regions had any monotonic relationship with spinal mobility. Having a non-parametric approach can assist with evaluating whether mobility may increas oe decrease as the number of reported regions increases, without a linear relationship being required.
 
 ```{r}
 spearman_results <- test_region_count_spearman(
@@ -147,7 +164,11 @@ spearman_results <- test_region_count_spearman(
 spearman_results
 ```
 
+From the results, it appears all the correlations were close to zero. Lumbar flexion was at -0.0098, chest expansion at -0.0321, and occiput-to-wall distance at 0.0298, in regards to rho values. None of these were statistically significant after Holm correction was implemented, providing little evidence of a monotonic relationship beween the breadth of reported pain locations and measured mobility.
+
 ## ANOVA: Mobility Across Region-Count Groups
+
+Welch ANOVA wll be utilized for determining whether mean spinal mobility measurements have differed across participants erporting varying numbers of anatmoical pain regions. This approach is highlighted specifically for finding group differences without necessitating a steadily increasing or decreasing relationship, which a trend-based test may not be able to provide for. Unequal group variances can also be accounted for by Welch's method.
 
 ```{r}
 anova_results <- test_region_count_anova(
@@ -158,7 +179,17 @@ anova_results <- test_region_count_anova(
 anova_results
 ```
 
+Overall, the three measurements do not appear to have significantly significant differences once Holm correction is in place.
+
+Occiput-to-wall distance had a nominally significant result, with a p-value of 0.0292, though it failed to remain significant once the adjustment was conducted.
+
+Lumbar flexion and chest expansion had also yielded no significant differences, with both of their adjusted p-values being around 0.5952.
+
+There is no establishment for differences in mean mobility across region-count groups.
+
 ## Descriptive Statistics by Region Count
+
+
 
 ```{r}
 region_count_summaries <- summarize_region_count(
@@ -169,7 +200,17 @@ region_count_summaries <- summarize_region_count(
 region_count_summaries
 ```
 
+# Overall Findings and Limitations
 
+From what was observed above, our statistical analyses had generally reinforced the observations that were found from our preliminary analysis. Earlier visual comparisons of individual anatomical regions and the frequency of reported pain locations had substantial overlap across all three spinal mobility measurements, with no pattern of separation being consistent. The statistical tests that were subsequently done had similarly provided little evidence of associations between reported anatomical pain locations and measured mobility.
 
+The multiple linear regression models had demonstrated low explanatory influence, with all three models having accounted for less than 1% of the variation that was observed in their respective mobility measurements. Buttock pain in particular with lumbar flexion, as well as lower back pain with chest expansion had nominally significant coefficients, but neither had remained statistically significant once Holm corrcetions were implemented. The region-count analyses had also yielded close-to-zero correlations, and Welch ANOVA had identified no statistically significant differences in mean mobility after correction. The nominally significant occiput-to-wall ANOVA result had not remained significant once adjustment happened.
 
+Additional examinations of the regional indicators had revealed some overlap with reported pain locations, specifically with upper-back and mid-back pain. It can support the use of multiple regression for examining regional associations when accounting for other reported locations. Though, the diagnostic plots to examine the underlying conditions of the data for assumptions had indicated departures from residual normality, especially in the upper tail. Non-constant variance and observations were also prevalent, which could warrant further scrutiny. Consequently, conventional regression inference should be interpreted with a grain of salt, since the assumptions it depends on may be particularly unstable with this dataset. They are not unusable, though they identify assumptions that could affect how reliable standard errors and significance tests are.
+
+Interpretation is also further constrained by how regional indicators record whether participants reported pain or stiffness in particular locations. The data is blind to other metrics that may be significant, like the intensity and frequency of pain in such regions, and the underlying causes for how such pain had come to be. Based on what the datasets provide, we would have to infer why these conditions are present in the first place, which isn't entirely reliable. Unequal group sizes, especially with higher frequency reported regions, can also reduce the stability of comparisons.
+
+NHANES is designed to support population-level estimates, but the analyses conducted have not incorporated its complex survey weights, strata or clustering. Accordingly, we should not generalize these findings directly to a broader U.S. population. An experiment or analysis with these frameworks further respected may have more defensible claims than in this project.
+
+Overall though, the available analyses present for regional analysis don't establish a clear or consistent relationship between self-reported anatomical pain regions and measured spinal mobility. It does not demonstrate, however, that such relationships are entirely absent. The observation patterns have suggested that relationships may be more complex than what was established with available indicators and measurements. The findings do aim to reinforce how inconclusive patterns were observed during preliminary analysis, alongside highlighting the constraints that come with interpreting self-reported anatomical symptoms with a limited set of physical mobility measurements.
 
