@@ -156,7 +156,24 @@ Overall, the comparisons provided by these visuals did not demonstrate a clear o
 
 ## 2A: Symptom Visuals
 
+
 ## 3A: Demographic Visuals
+
+Before moving onto our regression analysis, we first used demographic EDA to see whether the participants who reported prolonged pain or stiffness looked different from the participants who did not. This was important because if the Yes and No groups differ a lot in age, BMI, sex or race/ethnicity, then any simple comparison of measurements could be misleading. A difference that looks like it comes from reported pain might actually be explained through the patients demographics instead.
+
+```{r demographic-visuals, echo=FALSE, fig.cap="Demographic EDA showing reported pain or stiffness rates across age and BMI groups and chest expansion comparisons within same groups.", fig.align="center", out.width="95%"}
+knitr::include_graphics("images/demographic_overview.png")
+```
+
+The top two graphs show that reported prolonged pain or stiffness varies across demographic groups. In the age graph, the percentage of participants reporting pain generally increases as age rises. Only 22.9% of participants in the 20-29 group reported prolonged symptoms compared to thee one-third of participants are in the 50-59 and 60-69 age groups. This suggests that age is clearly related to whether someone reports prolonged pain or stiffness.
+
+We can see a similar pattern in our BMI graph's as well. Participants in the BMI 30+ group reported pain more often than participants in the normal BMI range. The normal BMI group (18.5-24.9) had 25.6% reporting prolonged pain or stiffness, while the BMI 30+ group had 33.5%. This indicates that BMI mihgt also help explain who reports pain in the survey. Although the Under 18.5 group does not follow our overall pattern, that group is much smaller so its percentage is not as reliable.
+
+The bottom two graphs give us a better idea of our top two graph patterns by comparing chest expansion within the same demographic groups. Across our age groups, chest expansion generally declines as participant age increases. However, within each age group, the Yes and No pain groups remains fairly similar to each other. The same general pattern appears in the BMI comparison. Across our BMI categories, chest expansion generally decreases as BMI increases, but within each BMI group, the difference between those who answered Yes and those who answered No is still pretty small.
+
+This finding matters because it shows that overall demographic trends have a stronger influence on spinal measurements than general reported symptoms do. In other words, age and BMI seem to have a clearer relationship with spinal mobility measurements than simply whether a participant answered Yes or No to the prolonged pain or stiffness question. The Yes/No pain variable still shows some differences, especially for chest expansion, but those differences are much smaller than the differences observed across major demographic groups.
+
+Overall, these demographic visualizations suggest that demographic variables may be more useful than the symptom-screening response alone when trying to explain variation in spinal mobility. This does not mean reported pain has no relationship at all, but it does suggest that part of what we observe may be explained by confounding demographic factors. Because of that, the next step is to analyze these relationships more carefully with regression models, where we can compare the explanatory value of symptoms and demographics directly.
 
 # Analysis
 
