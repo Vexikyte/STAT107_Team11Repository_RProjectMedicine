@@ -188,6 +188,18 @@ Overall, these demographic visualizations suggest that demographic variables may
 
 ## 1B: Regional Analysis
 
+```{r assumptionplot1, echo=FALSE, fig.cap="Residual Analysis for MLR", fig.align="center", out.width="70%"}
+knitr::include_graphics("images/assumptionplot1.png")
+```
+
+```{r spear1, echo=FALSE, fig.cap="Spearman Correlation for Monotonic Relationships", fig.align="center", out.width="70%"}
+knitr::include_graphics("images/spear1.png")
+```
+
+```{r anova1, echo=FALSE, fig.cap="ANOVA for Spearman", fig.align="center", out.width="70%"}
+knitr::include_graphics("images/anova1.png")
+```
+
 ## 2B: Symptom Analysis
 
 To check if these differences hold up, we compared a model with just age, sex and BMI to a model that also has the symptom, using the same participants in both. We ran over 20 of these tests so we used the Holm correction on the p values, so we wouldn't count results that just happened by chance. The table shows the main results.
