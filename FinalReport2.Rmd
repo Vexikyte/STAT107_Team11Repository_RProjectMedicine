@@ -192,34 +192,8 @@ Overall, these demographic visualizations suggest that demographic variables may
 
 To check if these differences hold up, we compared a model with just age, sex and BMI to a model that also has the symptom, using the same participants in both. We ran over 20 of these tests so we used the Holm correction on the p values, so we wouldn't count results that just happened by chance. The table shows the main results.
 
-```{r symptom-analysis-table, echo=FALSE}
-source("05_funct_SymptomAnalysis.R")
-load("23_SymptomData.RData")
-
-lumbar_symptoms <- symptom_effect_table(
-  symptom_data, "lumbar_flexion_cm",
-  c("long_stiffness", "exercise_helps", "wakes_late", "alternating_pain", "ibp_group")
-)
-chest_symptoms <- symptom_effect_table(
-  symptom_data, "chest_expansion_cm",
-  c("long_stiffness", "exercise_helps", "wakes_late", "alternating_pain", "ibp_group")
-)
-
-symptom_results <- rbind(
-  cbind(Measurement = "Lumbar flexion", lumbar_symptoms[lumbar_symptoms$Symptom %in% c("wakes_late", "ibp_group"), ]),
-  cbind(Measurement = "Chest expansion", chest_symptoms[chest_symptoms$Symptom %in% c("exercise_helps", "ibp_group"), ])
-)
-symptom_results$Symptom <- c("Wakes up later in night", "Inflammatory type",
-                             "Better with exercise", "Inflammatory type")
-
-knitr::kable(
-  symptom_results[, c("Measurement", "Symptom", "Effect_cm", "P_value",
-                      "Holm_P_value", "Change_in_adj_R2")],
-  col.names = c("Measurement", "Symptom", "Effect (cm)", "p-value",
-                "Holm p-value", "Added Adj. R-squared"),
-  row.names = FALSE,
-  caption = "Symptom effects on spinal mobility after accounting for age, sex and BMI"
-)
+```{r symptom-analysis-table, echo=FALSE, fig.align="center", out.width="90%"}
+knitr::include_graphics("images/symptom_results_table.png")
 ```
 
 The inflammatory type group had about 0.13 cm less lumbar flexion with a p value of 0.044, but it didn't hold up after the Holm correction which made it 0.178. The only result that did hold up was exercise for chest expansion with a Holm p value of 0.018, and it actually goes the opposite way from what we'd expect since people whose pain gets better with exercise had about 0.29 cm more chest expansion. This could just mean more active people have better chest mobility in general. None of the symptoms were related to occiput to wall distance either, with every p value above 0.65.

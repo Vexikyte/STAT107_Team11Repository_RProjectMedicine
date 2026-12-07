@@ -97,7 +97,49 @@ table(symptom_data$ibp_group, symptom_data$ankylosing_spondylitis)
 
 Only 17 people in this group said they were diagnosed, and they were split almost evenly between the two groups (9 and 8). That's way too few to actually analyze, but it does show that our symptom-based grouping doesn't line up with who actually has the diagnosis.
 
-## 4. Summary
+## 4. Table for the final report
+
+We save the main results from this file as a table image, so the final report can show them without repeating the code.
+
+```{r save-report-table}
+report_rows <- rbind(
+  cbind(Measurement = "Lumbar flexion",
+        lumbar_ibp[lumbar_ibp$Symptom %in% c("wakes_late", "ibp_group"), ]),
+  cbind(Measurement = "Chest expansion",
+        chest_ibp[chest_ibp$Symptom %in% c("exercise_helps", "ibp_group"), ])
+)
+report_rows$Symptom <- c("Wakes up later in night", "Inflammatory type",
+                         "Better with exercise", "Inflammatory type")
+
+report_table <- data.frame(
+  Measurement = report_rows$Measurement,
+  Symptom = report_rows$Symptom,
+  Effect = sprintf("%.3f", report_rows$Effect_cm),
+  P = sprintf("%.3f", report_rows$P_value),
+  Holm = sprintf("%.3f", report_rows$Holm_P_value),
+  R2 = sprintf("%.4f", report_rows$Change_in_adj_R2)
+)
+headers <- c("Measurement", "Symptom", "Effect (cm)", "p value",
+             "Holm p value", "Added Adj. R2")
+
+png("images/symptom_results_table.png", width = 1800, height = 520, res = 150)
+par(mar = c(0, 0, 2, 0))
+plot.new()
+plot.window(xlim = c(0, 6), ylim = c(0, nrow(report_table) + 1))
+title("Symptom Effects on Spinal Mobility After Accounting for Age, Sex and BMI",
+      cex.main = 1.1)
+column_x <- c(0.05, 1.25, 2.75, 3.6, 4.45, 5.4)
+text(column_x, nrow(report_table) + 0.5, headers, adj = 0, font = 2)
+abline(h = nrow(report_table) + 0.1, lwd = 1.5)
+for (i in seq_len(nrow(report_table))) {
+  y <- nrow(report_table) - i + 0.5
+  text(column_x, y, unlist(report_table[i, ]), adj = 0)
+}
+abline(h = 0, lwd = 1.5)
+dev.off()
+```
+
+## 5. Summary
 
 - Most of the symptom descriptions, like morning stiffness, pain over the day and buttock pain switching sides, aren't related to spinal mobility at all.
 - A few comparisons had p-values under 0.05, but only the exercise question for chest expansion held up after correcting for multiple tests, and it went the opposite way from what inflammatory back pain would predict.
@@ -106,7 +148,7 @@ Only 17 people in this group said they were diagnosed, and they were split almos
 
 This goes along with what the rest of our analysis found: even when we look at symptoms in a lot more detail, how people describe their pain or stiffness doesn't clearly line up with their spinal mobility measurements. Demographics still tell us a lot more.
 
-## 5. Limitations
+## 6. Limitations
 
 - **Self-reported symptoms:** the answers depend on how people remember and describe their pain, which can be really different from person to person.
 - **Our version of the criteria:** our inflammatory-type grouping is only as close to the Berlin criteria as the survey questions let us get, and it's not a medical diagnosis.
