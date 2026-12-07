@@ -39,6 +39,8 @@ The study will examine if reported pain regions from an NHANES survey are associ
 
 The dataset was split into two binary groups; the ‘yes’ group being those that reported 6 weeks of prolonged pain or stiffness, and the ‘no’ group being those that didn’t. For the existing data interpretations and results, there is substantial overlap in mobility measurements between those that met the criteria versus those that didn’t. Individual regions of pain or stiffness were investigated, but the comparisons had limited evidence of separation. There were however some variations noted within chest expansion and occiput-to-wall measurement distribution. Demographic comparisons have also revealed potentially significant differences in age, BMI and race/ethnicity that may exist as explanatory confounding variables for what we learn, with sex being relatively equal in quantity.
 
+The project is split into three branches to cover three possible perspectives of the research question, so preliminary analysis and statistical tools have breadth in coverage.
+
 # Introduction
 
 Back pain is one of the most common health problems among adults, and in some cases it can be linked to conditions that make the spine stiffer over time. Doctors often measure how well the spine moves to help find these conditions, but it is not always clear whether people who report back pain actually measure differently from people who do not. Our project asks: **Is reported back pain associated with differences in spinal mobility measurements among NHANES participants aged 20 to 69?**
