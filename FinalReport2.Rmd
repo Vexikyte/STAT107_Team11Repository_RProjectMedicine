@@ -184,6 +184,7 @@ Overall, these demographic visualizations suggest that demographic variables may
 ## 2B: Symptom Analysis
 
 
+
 ## 3B: Demographic Analysis
 
 To further investigate the relationships we observed in our demographic EDA, we used multiple linear regression to compare how well demographics and reported symptoms explained differences in spinal mobility. For both lumbar flexion and chest expansion, we created three models: one with reported symptoms only, one with demographics (age, BMI, sex, and race/ethnicity) only, and one combining both of them. We compared these models using adjusted R-squared, cross-validation RMSE, and ANOVA tests.
@@ -198,11 +199,22 @@ Our results showed that demographics explained more variation in both spinal mea
 
 Looking at the individual regression coefficients, age was negatively associated with both lumbar flexion and chest expansion. BMI showed different relationships with the two measurements. For every one-point increase in BMI, the models estimated approximately 0.080 cm higher lumbar flexion but 0.109 cm lower chest expansion, after accounting for the other variables. This supports our earlier visualizations and shows that demographic variables do not have the same relationship with every spinal measurement.
 
-We also used ANOVA to check whether adding reported symptoms significantly improved the demographic models. For lumbar flexion, we found a small statistically significant (p = 0.029), with the Yes group having approximately 0.081 cm less lumbar flexion after accounting for demographics. However, we did not find a statistically significant improvement for chest expansion (p = 0.155). Although the lumbar result was statistically significant under normal regression, the additional explanatory value was really small.
+```{r demographic-scatterplots, echo=FALSE, fig.align="center", out.width="95%", fig.cap="Relationships between BMI, lumbar flexion, and chest expansion among NHANES participants."}
+knitr::include_graphics("images/demographic_scatterplots.png")
+```
 
-To check how consistent our results were, we added height and removed the highest 1% of BMI observations in separate models. Adding height slightly increased adjusted R-squared, while the symptom coefficients remained pretty similar across both checks. We also looked into occiput-to-wall distance using logistic regression, but adding symptoms did not significantly improve our model (p = 0.322). Our diagnostic plots showed some outliers and deviations from the expected residual patterns, suggesting that our regression assumptions may not be fully met.
+These two scatterplots help us get a better understanding of the relationships between BMI and our spinal mobility measurements. In our first graph, which compares BMI with lumbar flexion, we can see that the regression line has a positive slope. This means that participants with higher BMI values generally had higher lumbar flexion measurements. However, we can also see that the individual points are spread out across the graph. Even participants with similar BMI values sometimes had different lumbar flexion measurements. This suggests that although BMI has a relationship with lumbar flexion, there are likely other factors that help explain why participants have different measurements despite similar BMI's.
+
+In our second graph, which compares BMI with chest expansion, we notice the opposite pattern. Unlike the first graph, the regression line slopes downward, showing that chest expansion generally decreases as BMI increases. We can also see that participants with lower BMI values sometimes had much higher chest expansion measurements, while participants with higher BMI values tended to have lower chest expansion measurements. However, similar to the lumbar flexion graph, there is still a wide spread of points and some outliers. This shows that BMI alone cannot fully explain or predict how much a participant's chest expands.
+
+When comparing both scatterplots, we can see that BMI has different relationships with our two spinal mobility measurements. This is important because it suggests that the same demographic variable can be associated with different physical measurements in different ways. These scatterplots only show the overall relationships between BMI and spinal mobility without accounting for the other demographic variables. However, our multiple regression models showed similar trends even after we included age, sex, race/ethnicity, and reported symptoms. This gives us additional support for the patterns we observed, although we cannot conclude that BMI directly causes these differences.
+
+Additionally, we used ANOVA to check whether adding reported symptoms significantly improved the demographic models. For lumbar flexion, we found a small statistically significant (p = 0.029), with the Yes group having approximately 0.081 cm less lumbar flexion after accounting for demographics. However, we did not find a statistically significant improvement for chest expansion (p = 0.155). Although the lumbar result was statistically significant under normal regression, the additional explanatory value was really small.
+
+To check how consistent our results were, we added heii ght and removed the highest 1% of BMI observations in separate models. Adding height slightly increased adjusted R-squared, while the symptom coefficients remained pretty similar across both checks. We also looked into occiput-to-wall distance using logistic regression, but adding symptoms did not significantly improve our model (p = 0.322). Our diagnostic plots showed some outliers and deviations from the expected residual patterns, suggesting that our regression assumptions may not be fully met.
 
 Overall, our analysis supports what we observed in our demographic EDA. Age and BMI had clearer statistical associations with spinal mobility than the general Yes/No symptom-screening response. However, most of the variation in spinal measurements remains unexplained. Since our models did not account for NHANES's sampling design, these findings should be treated as exploratory associations instead of evidence of any causation.
+
 
 # Conclusions
 
