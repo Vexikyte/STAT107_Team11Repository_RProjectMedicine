@@ -39,6 +39,8 @@ The study will examine if reported pain regions from an NHANES survey are associ
 
 The dataset was split into two binary groups; the ‘yes’ group being those that reported 6 weeks of prolonged pain or stiffness, and the ‘no’ group being those that didn’t. For the existing data interpretations and results, there is substantial overlap in mobility measurements between those that met the criteria versus those that didn’t. Individual regions of pain or stiffness were investigated, but the comparisons had limited evidence of separation. There were however some variations noted within chest expansion and occiput-to-wall measurement distribution. Demographic comparisons have also revealed potentially significant differences in age, BMI and race/ethnicity that may exist as explanatory confounding variables for what we learn, with sex being relatively equal in quantity.
 
+The project is split into three branches to cover three possible perspectives of the research question, so preliminary analysis and statistical tools have breadth in coverage.
+
 # Introduction
 
 Back pain is one of the most common health problems among adults, and in some cases it can be linked to conditions that make the spine stiffer over time. Doctors often measure how well the spine moves to help find these conditions, but it is not always clear whether people who report back pain actually measure differently from people who do not. Our project asks: **Is reported back pain associated with differences in spinal mobility measurements among NHANES participants aged 20 to 69?**
@@ -174,7 +176,7 @@ knitr::include_graphics("images/demographic_overview.png")
 
 The top two graphs show that reported prolonged pain or stiffness varies across demographic groups. In the age graph, the percentage of participants reporting pain generally increases as age rises. Only 22.9% of participants in the 20-29 group reported prolonged symptoms compared to thee one-third of participants are in the 50-59 and 60-69 age groups. This suggests that age is clearly related to whether someone reports prolonged pain or stiffness.
 
-We can see a similar pattern in our BMI graph's as well. Participants in the BMI 30+ group reported pain more often than participants in the normal BMI range. The normal BMI group (18.5-24.9) had 25.6% reporting prolonged pain or stiffness, while the BMI 30+ group had 33.5%. This indicates that BMI mihgt also help explain who reports pain in the survey. Although the Under 18.5 group does not follow our overall pattern, that group is much smaller so its percentage is not as reliable.
+We can see a similar pattern in our BMI graph's as well. Participants in the BMI 30+ group reported pain more often than participants in the normal BMI range. The normal BMI group (18.5-24.9) had 25.6% reporting prolonged pain or stiffness, while the BMI 30+ group had 33.5%. This indicates that BMI might also help explain who reports pain in the survey. Although the Under 18.5 group does not follow our overall pattern, that group is much smaller so its percentage is not as reliable.
 
 The bottom two graphs give us a better idea of our top two graph patterns by comparing chest expansion within the same demographic groups. Across our age groups, chest expansion generally declines as participant age increases. However, within each age group, the Yes and No pain groups remains fairly similar to each other. The same general pattern appears in the BMI comparison. Across our BMI categories, chest expansion generally decreases as BMI increases, but within each BMI group, the difference between those who answered Yes and those who answered No is still pretty small.
 
@@ -225,6 +227,24 @@ The inflammatory type group had about 0.13 cm less lumbar flexion with a p value
 Overall every symptom added less than 1% to the variation explained, while age, sex and BMI alone explained about 18 to 19% for this same group. So even when we look at symptoms in a lot more detail, how people describe their pain or stiffness doesn't really line up with their spinal measurements, which matches what we found in the demographic and regional analyses.
 
 ## 3B: Demographic Analysis
+
+To further investigate the relationships we observed in our demographic EDA, we used multiple linear regression to compare how well demographics and reported symptoms explained differences in spinal mobility. For both lumbar flexion and chest expansion, we created three models: one with reported symptoms only, one with demographics (age, BMI, sex, and race/ethnicity) only, and one combining both of them. We compared these models using adjusted R-squared, cross-validation RMSE, and ANOVA tests.
+
+| Model | Lumbar Flexion Adjusted R-squared | Chest Expansion Adjusted R-squared |
+|:---|---:|---:|
+| Symptoms only | 0.0004 | 0.0023 |
+| Demographics only | 0.2283 | 0.2214 |
+| Combined | 0.2289 | 0.2216 |
+
+Our results showed that demographics explained considerably more variation in both spinal measurements than reported symptoms alone. The demographic models explained around 22-23% of the variation, while the symptom-only models explained less than 1%. Adding symptoms to the demographic models barely increased adjusted R-squared, and cross-validation showed almost no improvement in prediction accuracy.
+
+Looking at the individual regression coefficients, age was negatively associated with both lumbar flexion and chest expansion. BMI showed different relationships with the two measurements. For every one-point increase in BMI, the models estimated approximately 0.080 cm higher lumbar flexion but 0.109 cm lower chest expansion, after accounting for the other variables. This supports our earlier visualizations and shows that demographic variables do not have the same relationship with every spinal measurement.
+
+We also used ANOVA to check whether adding reported symptoms significantly improved the demographic models. For lumbar flexion, we found a small statistically significant association (p = 0.029), with the Yes group having approximately 0.081 cm less lumbar flexion after accounting for demographics. However, we did not find a statistically significant improvement for chest expansion (p = 0.155). Although the lumbar result was statistically significant under ordinary regression, the additional explanatory value was very small.
+
+To check how consistent our results were, we added height and removed the highest 1% of BMI observations in separate models. Adding height slightly increased adjusted R-squared, while the symptom coefficients remained fairly similar across both checks. We also investigated occiput-to-wall distance using logistic regression, but adding symptoms did not significantly improve that model (p = 0.322). Our diagnostic plots showed some outliers and deviations from the expected residual patterns, suggesting that our regression assumptions may not fully hold.
+
+Overall, our analysis supports what we observed in our demographic EDA. Age and BMI had clearer statistical associations with spinal mobility than the general Yes/No symptom-screening response. However, most of the variation in spinal measurements remained unexplained. Since our models did not account for NHANES's complex sampling design and the data was observational, these findings should be treated as exploratory associations rather than evidence of causation.
 
 # Conclusions
 
