@@ -188,17 +188,51 @@ Overall, these demographic visualizations suggest that demographic variables may
 
 ## 1B: Regional Analysis
 
+Because participants are allowed to report pain in multiple anatomical regions simultaneously, examining these regions independently wouldn't account for the kind of overlaps and intersectionalities between them. Utilizing MLR may allow us to estimate the association of each region, while holding the other six indicators constant.
+
+```{r mlr1, echo=FALSE, fig.cap="Multi-Linear Regression for Reported Region Frequency", fig.align="center", out.width="70%"}
+knitr::include_graphics("images/mlr1.png")
+```
+
+Overall, from the results of MLR, none of the three overall regression models were statistically significant at a 0.05 threshold. To add, the three models had explained less than 1% of the observed variation in their respective mobility measurements.
+
+It's plausible that the explanatory power of the seven anatomical indicators, when considered together within additive linear models, is quite limited.
+
 ```{r assumptionplot1, echo=FALSE, fig.cap="Residual Analysis for MLR", fig.align="center", out.width="70%"}
 knitr::include_graphics("images/assumptionplot1.png")
 ```
+
+[Top Left is Lumbar Flexion, Top Right is Chest Compression, Bottom is Occiput-To-Wall Distance]
+
+Regression diagnostics had demonstrated generally acceptable residual patterns around zero, though the limited combinations of binary predictors had produced vertical groups with residuals vs. fitted values. Normal Q-Q plots had revealed substantial deviations within their upper tail for all three models, indicating departures from normality. Scale-Location plots had suggested mild heteroscedasticity, and Residual vs. Leverage had discovered a number of observations that would be worth future scrutiny in terms of potential influence.
+
+Overall, the main concerns were residual distributions that weren't normal, as well as possible nonconstant variance. They don't render the regression models utilized unusuable, but they warrant potential concerns and caveats when interpreting conventional standard errors and statistical significance.
 
 ```{r spear1, echo=FALSE, fig.cap="Spearman Correlation for Monotonic Relationships", fig.align="center", out.width="70%"}
 knitr::include_graphics("images/spear1.png")
 ```
 
+Spearman Correlation was utilized for examining if the number of reported anatomical pain regions had any monotonic relationship with spinal mobility. Having a non-parametric approach can assist with evaluating whether mobility may increase or decrease as the number of reported regions increases, without a linear relationship being required.
+
+From the results, it appears all the correlations were close to zero. Lumbar flexion was at -0.0098, chest expansion at -0.0321, and occiput-to-wall distance at 0.0298, in regards to rho values. None of these were statistically significant after Holm correction was implemented, providing little evidence of a monotonic relationship between the breadth of reported pain locations and measured mobility.
+
 ```{r anova1, echo=FALSE, fig.cap="ANOVA for Spearman", fig.align="center", out.width="70%"}
 knitr::include_graphics("images/anova1.png")
 ```
+
+Welch ANOVA was utilized for determining whether mean spinal mobility measurements have differed across participants reporting varying numbers of anatomical pain regions. This approach is highlighted specifically for finding group differences without necessitating a steadily increasing or decreasing relationship, which a trend-based test may not be able to provide for. Unequal group variances can also be accounted for by Welch's method.
+
+Overall, the three measurements do not appear to have significantly significant differences once Holm correction is in place. Occiput-to-wall distance had a nominally significant result, with a p-value of 0.0292, though it failed to remain significant once the adjustment was conducted. Lumbar flexion and chest expansion had also yielded no significant differences, with both of their adjusted p-values being around 0.5952.
+
+There is no establishment for differences in mean mobility across region-count groups.
+
+---
+
+The analyses had generally reinforced what the preliminary observations had found, with little evidence of consistent associations existing among reported anatomical pain regions and spinal mobility measurements. All three MLR models had less than 1% variation explainability, though buttock pain with lumbar flexion and lower-back pain with chest expansion had nominally significant coefficients before Holm correction. Region-count correlations were also close to zero, and the ANOVA results didn't retain significance after adjustment. Upper-back and mid-back indicators had some overlap, which may suggest reported pain locations may co-occur.
+
+There were some overall limitations with the findings as well. Regression diagnostics had indicated departures from residual normality, specificaly in upper tails, and possible heteroschedasticity and influential observations. As mentioned before, this warrants concerns with interpreting conventional standard errors and significance tests. Additionally, regional indicators capture only whether participants had reported symptoms for particular locations, with no regard for intensity, frequency or underlying causes. Unequal group sizes introduce volatility and instability with some comparisons as well. The general analyses also did not incorporate the survey weights, strata or clustering that the original NHANES survey had operated with, which limits arguments that may be made for U.S. population generalization.
+
+Overall, what we current have on hand does not establish a clear or consistent relationship between reported anatomical pain regions and measured spinal mobility. Though this does not mean that the relationships do not exist. They reinforce the inconclusive patterns that had been observed in preliminary analysis, and limitations were highled for examining complex symptoms with a limited set of self-reported indicators and physical measurements.
 
 ## 2B: Symptom Analysis
 
@@ -243,7 +277,7 @@ Overall, our analysis supports what we observed in our demographic EDA. Age and 
 - Proposed the research question and follow up implications
 - Set up README, translated from half-way to final
 - Made the final expansions on EDA from Nitesh's EDA work
-- Composed the regional EDA and analysis portion of the report, abtstract/intro/executive summary
+- Composed the regional EDA and analysis portion of the report, abstract/intro/executive summary
 - Provided interpretation directions and assumptive pointers for analysis
 - General sanitation
 
